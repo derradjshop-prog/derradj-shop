@@ -138,7 +138,9 @@
       "Bash(grep -vE \"^./\\(books|product\\)/[^/]+/index.html$\")",
       "Bash(grep -rnoE -I --exclude-dir=node_modules --exclude-dir=.git \"[+0-9 \\(\\)-]{0,6}7 ?76 ?92 ?28 ?82\" .)",
       "Bash(awk '$1!=$2')",
-      "Bash(grep -rhoI --exclude-dir=node_modules --exclude-dir=.git -E \".{0,80}business-contact.{0,80}\" .)"
+      "Bash(grep -rhoI --exclude-dir=node_modules --exclude-dir=.git -E \".{0,80}business-contact.{0,80}\" .)",
+      "Bash(wc -l books/atomic-habits/index.html)",
+      "Bash(grep -nE '<script|ProductTemplate|BookTemplate|render|innerHTML|id=\"\\(app|root|product|book\\)' books/atomic-habits/index.html)"
     ],
     "additionalDirectories": [
       "\\tmp\\verify-derradj",

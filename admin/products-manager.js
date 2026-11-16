@@ -590,10 +590,25 @@
     }
     .btn-pm-bulk-del:hover:not(:disabled) { background:#b91c1c; }
     .btn-pm-bulk-del:disabled { background:#cbd5e1; cursor:not-allowed; }
+    .btn-pm-bulk-avail {
+      padding:9px 18px; background:#059669; color:#fff; border:none;
+      border-radius:9px; font-size:13px; font-weight:800; cursor:pointer;
+      font-family:'Cairo',sans-serif; transition:background .2s; white-space:nowrap;
+    }
+    .btn-pm-bulk-avail:hover:not(:disabled) { background:#047857; }
+    .btn-pm-bulk-avail:disabled { background:#cbd5e1; cursor:not-allowed; }
+    .btn-pm-bulk-unavail {
+      padding:9px 18px; background:#f59e0b; color:#fff; border:none;
+      border-radius:9px; font-size:13px; font-weight:800; cursor:pointer;
+      font-family:'Cairo',sans-serif; transition:background .2s; white-space:nowrap;
+    }
+    .btn-pm-bulk-unavail:hover:not(:disabled) { background:#d97706; }
+    .btn-pm-bulk-unavail:disabled { background:#cbd5e1; cursor:not-allowed; }
     @media (max-width:600px) {
       .pm-bulk-bar { padding:10px; }
       .pm-bulk-count { width:100%; margin-inline-end:0; order:1; }
       .btn-pm-bulk-del { flex:1; order:3; }
+      .btn-pm-bulk-avail, .btn-pm-bulk-unavail { flex:1; order:4; }
       .pm-bulk-selectall { order:2; }
     }
 
@@ -1006,6 +1021,8 @@
             <input type="checkbox" id="pmBulkSelectAll"> تحديد الكل (النتائج الظاهرة)
           </label>
           <span class="pm-bulk-count" id="pmBulkCount">لم يتم تحديد أي منتج</span>
+          <button type="button" class="btn-pm-bulk-avail" id="pmBulkAvailBtn" disabled>✅ تعيين كـ متوفر</button>
+          <button type="button" class="btn-pm-bulk-unavail" id="pmBulkUnavailBtn" disabled>❌ تعيين كـ غير متوفر</button>
           <button type="button" class="btn-pm-bulk-del" id="pmBulkDeleteBtn" disabled>🗑️ حذف المنتجات المحددة</button>
         </div>
 
@@ -1742,6 +1759,8 @@
     document.getElementById('pmBulkSelectAll')?.addEventListener('change', e => {
       handleSelectAllToggle(e.target.checked);
     });
+    document.getElementById('pmBulkAvailBtn')?.addEventListener('click', () => handleBulkAvailability('available'));
+    document.getElementById('pmBulkUnavailBtn')?.addEventListener('click', () => handleBulkAvailability('out_of_stock'));
     document.getElementById('pmBulkDeleteBtn')?.addEventListener('click', handleBulkDeleteClick);
 
     /* Delete — only reachable from inside the edit modal */
@@ -3288,6 +3307,10 @@
     }
     const delBtn = document.getElementById('pmBulkDeleteBtn');
     if (delBtn && !delBtn.dataset.busy) delBtn.disabled = total === 0;
+    const availBtn = document.getElementById('pmBulkAvailBtn');
+    if (availBtn && !availBtn.dataset.busy) availBtn.disabled = total === 0;
+    const unavailBtn = document.getElementById('pmBulkUnavailBtn');
+    if (unavailBtn && !unavailBtn.dataset.busy) unavailBtn.disabled = total === 0;
 
     [document.getElementById('pmSelectAllCheckbox'), document.getElementById('pmBulkSelectAll')].forEach(cb => {
       if (!cb) return;
@@ -3405,6 +3428,50 @@
     await loadProducts();
 
     if (btn) { delete btn.dataset.busy; btn.textContent = '🗑️ حذف المنتجات المحددة'; }
+    updateBulkSelectionUI();
+  }
+
+  async function handleBulkAvailability(status) {
+    const targets = selectedProductsList();
+    if (!targets.length) return;
+
+    const isAvail = status === 'available';
+    const label   = isAvail ? 'متوفر' : 'غير متوفر';
+    const btnId   = isAvail ? 'pmBulkAvailBtn' : 'pmBulkUnavailBtn';
+    const btn     = document.getElementById(btnId);
+
+    const confirmed = await DZDialog.confirm(
+      `تعيين ${targets.length} منتج كـ ${label}؟`,
+      { confirmText: 'تأكيد', danger: !isAvail }
+    );
+    if (!confirmed) return;
+
+    if (btn) { btn.dataset.busy = '1'; btn.disabled = true; btn.textContent = '⏳ جارٍ التحديث...'; }
+
+    let succeeded = 0, failed = 0;
+    for (const p of targets) {
+      try {
+        const { error } = await sb.from('admin_products_catalog')
+          .update({ stock_status: status, updated_at: new Date().toISOString() })
+          .eq('id', p.id);
+        if (error) throw error;
+        const local = ALL_PM_PRODUCTS.find(x => x.id === p.id);
+        if (local) local.stock_status = status;
+        succeeded++;
+      } catch { failed++; }
+    }
+
+    renderTable();
+    if (failed === 0) {
+      showToast(`✅ تم تعيين ${succeeded} منتج كـ ${label}`);
+    } else {
+      await DZDialog.alert(
+        `تم تحديث ${succeeded} منتج. فشل ${failed}.`,
+        { title: '⚠️ تحديث جزئي', type: 'warning' }
+      );
+    }
+
+    if (btn) { delete btn.dataset.busy; btn.textContent = isAvail ? '✅ تعيين كـ متوفر' : '❌ تعيين كـ غير متوفر'; }
     updateBulkSelectionUI();
   }
 
