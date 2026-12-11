@@ -18,7 +18,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="robots" content="noindex, nofollow">
   <title>اطلب الآن — Derradj Shop</title>
-  <meta name="description" content="اطلب منتجاتك من Derradj Shop — دفع مسبق (CCP / BaridiMob) أو دفع عند الاستلام، توصيل 24-48 ساعة كحد أقصى لجميع ولايات الجزائر، ضمان كامل.">
+  <meta name="description" content="اطلب منتجاتك من Derradj Shop — الدفع عند الاستلام، توصيل 24-48 ساعة كحد أقصى لجميع ولايات الجزائر، ضمان كامل.">
   <link rel="canonical" href="https://derradjshop.com/ordre/">
   <link rel="icon" type="image/png" href="../Logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -651,7 +651,7 @@
     /* === بطاقات طريقة الدفع === */
     .pm-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr;
       gap: 7px;
       margin-bottom: 10px;
     }
@@ -1114,7 +1114,7 @@
       .checkout-header { flex-direction: column; align-items: flex-start; padding: 12px 14px; }
       .fields-grid { grid-template-columns: 1fr; }
       .field-full { grid-column: auto; }
-      .pm-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+      .pm-grid { grid-template-columns: 1fr; gap: 6px; }
       .pm-card { padding: 8px 6px; }
       .pm-card .pm-icon { font-size: 17px; }
       .ch-section { padding: 12px; }
@@ -1667,74 +1667,6 @@
               <small>ادفع عند وصول طلبك</small>
             </label>
 
-            <label class="pm-card" id="card_prepay" for="pay_prepay">
-              <input type="radio" name="payment_method" id="pay_prepay" value="prepaid">
-              <span class="pm-check">✓</span>
-              <span class="pm-icon">💳</span>
-              <span class="pm-name">دفع قبل التسليم</span>
-              <small>CCP / BaridiMob</small>
-            </label>
-
-          </div>
-
-          <!-- ── تفاصيل: دفع قبل التسليم (BaridiMob + CCP مدمجان) ── -->
-          <div id="detail_prepay" class="pm-detail-box pm-detail-prepay" style="display:none">
-
-            <!-- BaridiMob -->
-            <div class="pm-method-sub-header blue">📱 BaridiMob — بريدي موب</div>
-            <div class="rip-card">
-              <div class="rip-label">رقم RIP — BaridiMob</div>
-              <div class="rip-value-row">
-                <span class="rip-number" id="bm_rip">00799999001532320361</span>
-                <button type="button" class="btn-copy" id="copyBmBtn"
-                        onclick="copyRIP('bm_rip','copyBmBtn')">
-                  📋 نسخ RIP
-                </button>
-              </div>
-            </div>
-
-            <div class="pm-divider"></div>
-
-            <!-- CCP -->
-            <div class="pm-method-sub-header green">🏦 CCP / بريد الجزائر</div>
-            <div class="rip-card">
-              <div class="ccp-info">
-                <div class="ccp-row">
-                  <span class="ccp-row-label">Clé</span>
-                  <span class="ccp-row-val">61</span>
-                </div>
-                <div class="ccp-row">
-                  <span class="ccp-row-label">Compte</span>
-                  <span class="ccp-row-val">0015323203</span>
-                </div>
-                <div class="ccp-row">
-                  <span class="ccp-row-label">Nom</span>
-                  <span class="ccp-row-val">DARADJ</span>
-                </div>
-                <div class="ccp-row">
-                  <span class="ccp-row-label">Prénom</span>
-                  <span class="ccp-row-val">AMAR</span>
-                </div>
-                <div class="ccp-row">
-                  <span class="ccp-row-label">Adresse</span>
-                  <span class="ccp-row-val">BOUIRA</span>
-                </div>
-                <div class="ccp-row ccp-rip-row">
-                  <div class="ccp-rip-top">
-                    <span class="ccp-rip-label">RIP</span>
-                    <span class="ccp-rip-number" id="ccp_rip">007 99999 0015323203 61</span>
-                  </div>
-                  <button type="button" class="btn-copy" id="copyCcpBtn"
-                          onclick="copyRIP('ccp_rip','copyCcpBtn')" style="width:100%;">
-                    📋 نسخ رقم RIP
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div class="pm-note">
-              بعد التحويل، ارفع لقطة الشاشة في قسم "وصل الدفع" أدناه.
-            </div>
           </div>
 
           <!-- ── تفاصيل: الدفع عند الاستلام ── -->
@@ -1743,42 +1675,13 @@
               <span class="cod-icon">🏠</span>
               <div>
                 <div class="cod-title">الدفع عند استلام طلبك</div>
-                <div class="cod-desc">لا دفع مسبق — ستدفع نقداً عند الاستلام. توصيل 24–48 ساعة كحد أقصى لجميع ولايات الجزائر.</div>
+                <div class="cod-desc">ستدفع نقداً عند الاستلام. توصيل 24–48 ساعة كحد أقصى لجميع ولايات الجزائر.</div>
               </div>
             </div>
           </div>
 
           <span class="field-error-msg" id="paymentMethodError" style="display:none;margin-top:4px;">
             يرجى اختيار طريقة الدفع
-          </span>
-        </div>
-
-        <!-- ══════════════ 4 · وصل الدفع ══════════════ -->
-        <div class="ch-section ch-receipt" id="receiptSection" style="display:none">
-          <div class="ch-section-title">
-            📎 وصل الدفع
-            <span class="receipt-mandatory-badge" id="receiptBadge" style="display:none;">إجباري</span>
-            <span class="receipt-optional-badge"  id="receiptOptBadge" style="display:none;">اختياري</span>
-          </div>
-
-          <p id="receiptHintText" style="font-size:12px;color:var(--text-light);margin-bottom:10px;line-height:1.5;"></p>
-
-          <div class="receipt-zone">
-            <input type="file" id="paymentReceipt" name="payment_receipt" accept="image/*">
-            <div class="rz-icon">📷</div>
-            <div class="rz-title">اضغط لرفع وصل الدفع</div>
-            <div class="rz-hint" id="receiptZoneHint">
-              صورة أو لقطة شاشة تُثبت التحويل — JPG، PNG، WEBP
-            </div>
-          </div>
-
-          <div class="receipt-preview" id="receiptPreview">
-            <span>✅</span>
-            <span id="receiptFileName">—</span>
-          </div>
-
-          <span class="field-error-msg" id="receiptError" style="display:none;margin-top:8px;">
-            يرجى رفع صورة وصل الدفع لإتمام الطلب
           </span>
         </div>
 
@@ -1910,7 +1813,7 @@
     </div>
     <div class="footer-links-col">
       <h4>الدفع</h4>
-      <div class="footer-pay-badge">💳 CCP / BaridiMob</div>
+      <div class="footer-pay-badge">🏠 الدفع عند الاستلام</div>
       <div class="footer-pay-badge" style="margin-top:8px;">🏠 الدفع عند الاستلام</div>
     </div>
   </div>
@@ -2192,57 +2095,13 @@ function syncCommuneForDelivery() {
   }
 }
 
-/* ── اختيار طريقة الدفع ─────────────────────────────────────── */
+/* ── اختيار طريقة الدفع (الدفع عند الاستلام فقط) ───────────── */
 const pmRadios = document.querySelectorAll('input[name="payment_method"]');
-const detailBoxes = {
-  prepaid:          document.getElementById('detail_prepay'),
-  cash_on_delivery: document.getElementById('detail_cod'),
-};
-const receiptSection = document.getElementById('receiptSection');
-const pmCards = {
-  prepaid:          document.getElementById('card_prepay'),
-  cash_on_delivery: document.getElementById('card_cod'),
-};
-
 pmRadios.forEach(radio => {
   radio.addEventListener('change', () => {
-    Object.keys(pmCards).forEach(k =>
-      pmCards[k].classList.toggle('selected', k === radio.value));
-    Object.keys(detailBoxes).forEach(k =>
-      detailBoxes[k].style.display = (k === radio.value) ? 'block' : 'none');
-
     document.getElementById('paymentMethodError').style.display = 'none';
-
-    if (radio.value === 'cash_on_delivery') {
-      /* الدفع عند الاستلام — لا حاجة لوصل */
-      receiptSection.style.display = 'none';
-      document.getElementById('paymentReceipt').required = false;
-    } else if (radio.value === 'prepaid') {
-      /* دفع قبل التسليم — وصل إجباري */
-      receiptSection.style.display = 'block';
-      document.getElementById('paymentReceipt').required = true;
-      document.getElementById('receiptBadge').style.display    = 'inline-block';
-      document.getElementById('receiptOptBadge').style.display = 'none';
-      document.getElementById('receiptHintText').innerHTML =
-        'ارفع لقطة شاشة أو صورة تُثبت التحويل عبر BaridiMob أو CCP.';
-      document.getElementById('receiptZoneHint').innerHTML =
-        'صورة أو لقطة شاشة تُثبت التحويل — JPG، PNG، WEBP';
-    }
-
     updateSummary();
   });
-});
-
-/* ── معاينة وصل الدفع ───────────────────────────────────────── */
-document.getElementById('paymentReceipt')?.addEventListener('change', function () {
-  const preview = document.getElementById('receiptPreview');
-  if (this.files?.[0]) {
-    document.getElementById('receiptFileName').textContent = this.files[0].name;
-    preview.classList.add('show');
-    document.getElementById('receiptError').style.display = 'none';
-  } else {
-    preview.classList.remove('show');
-  }
 });
 
 /*/* ══════════════════════════════════════════════════════════════
@@ -2842,7 +2701,7 @@ function recalcAll() {
 }
 /* ── ملخص الطلب ──────────────────────────────────────────────── */
 function getPaymentLabel(v) {
-  return { prepaid: '💳 دفع قبل التسليم (CCP / BaridiMob)', cash_on_delivery: '🏠 الدفع عند الاستلام' }[v] || null;
+  return { cash_on_delivery: '🏠 الدفع عند الاستلام' }[v] || null;
 }
 
 function updateSummary() {
@@ -3096,22 +2955,6 @@ window.validateCheckout = function () {
     valid = false;
   } else {
     document.getElementById('paymentMethodError').style.display = 'none';
-  }
-
-  /* ── وصل الدفع — إجباري للدفع المسبق فقط ───────────── */
-  if (pm && pm.value === 'prepaid') {
-    const receipt = document.getElementById('paymentReceipt');
-    if (!receipt?.files?.length) {
-      document.getElementById('receiptError').style.display = 'block';
-      if (!alertEl.classList.contains('show')) {
-        alertEl.textContent = '❌ يرجى رفع صورة وصل الدفع (BaridiMob أو CCP) لإتمام الطلب.';
-        alertEl.classList.add('show');
-      }
-      if (!firstErrorEl) firstErrorEl = document.getElementById('receiptSection');
-      valid = false;
-    } else {
-      document.getElementById('receiptError').style.display = 'none';
-    }
   }
 
   /* ── التمرير الذكي إلى أول حقل فيه مشكلة ───────────── */

@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>معاينة التصميم الجديد — Derradj Shop</title>
+<link rel="icon" type="image/png" href="Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Derradj Shop — Redesign preview (standalone, not linked)
+   Direction: calm "academy" elegance — ink navy, warm gold,
+   paper background, editorial serif headings, generous space.
+   ============================================================ */
+:root{
+  --ink:#0f1b2d;          /* primary dark */
+  --ink-2:#1c2b42;
+  --ink-soft:#3a4a63;
+  --gold:#b8893b;         /* accent */
+  --gold-2:#d4a95a;
+  --gold-bg:#f6efe2;
+  --paper:#faf8f4;        /* page background */
+  --paper-2:#f3efe7;
+  --card:#ffffff;
+  --line:#e7e1d6;
+  --muted:#6b7385;
+  --green:#2f7d5b;
+  --red:#b54a3c;
+  --r-sm:10px; --r:16px; --r-lg:24px;
+  --shadow:0 1px 2px rgba(15,27,45,.04),0 8px 24px rgba(15,27,45,.06);
+  --shadow-hover:0 2px 4px rgba(15,27,45,.05),0 18px 40px rgba(15,27,45,.12);
+  --serif:'Noto Naskh Arabic',serif;
+  --sans:'IBM Plex Sans Arabic',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.container{width:min(1200px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* ---------- Preview ribbon ---------- */
+.preview-ribbon{background:var(--gold-bg);color:var(--ink-soft);font-size:13px;text-align:center;padding:8px 16px;border-bottom:1px solid var(--line)}
+
+/* ---------- Top strip ---------- */
+.topstrip{background:var(--ink);color:#c9d1de;font-size:13px}
+.topstrip .container{display:flex;justify-content:space-between;align-items:center;height:38px;gap:16px}
+.topstrip a{color:var(--gold-2)}
+.topstrip .ts-items{display:flex;gap:22px}
+@media(max-width:720px){.topstrip .ts-items span:not(:first-child){display:none}}
+
+/* ---------- Header ---------- */
+.header{position:sticky;top:0;z-index:50;background:rgba(250,248,244,.86);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.header .container{display:flex;align-items:center;gap:28px;height:76px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;border-radius:12px;background:var(--ink);display:grid;place-items:center;color:var(--gold-2);font-family:var(--serif);font-weight:700;font-size:22px}
+.brand-name{font-weight:700;font-size:19px;letter-spacing:.2px;line-height:1.1}
+.brand-name small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.nav{display:flex;gap:4px;margin-inline-start:12px}
+.nav a{padding:8px 14px;border-radius:999px;font-size:15px;color:var(--ink-soft);transition:.2s}
+.nav a:hover,.nav a.active{background:var(--paper-2);color:var(--ink)}
+.header-actions{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
+.icon-btn{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);position:relative;transition:.2s}
+.icon-btn:hover{border-color:var(--ink-soft)}
+.icon-btn svg{width:19px;height:19px}
+.badge{position:absolute;top:-6px;left:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--gold);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:12px;font-weight:600;font-size:15px;transition:.2s;white-space:nowrap}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:var(--ink-2);transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:#a67a31}
+.btn-ghost{border:1px solid var(--line);background:var(--card)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-sm{height:40px;padding:0 16px;font-size:14px}
+.menu-btn{display:none}
+@media(max-width:960px){
+  .nav,.header-actions .hide-m{display:none}
+  .menu-btn{display:grid}
+}
+
+/* ---------- Hero ---------- */
+.hero{padding:72px 0 56px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -10% -40% auto;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(212,169,90,.18),transparent 65%);pointer-events:none}
+.hero .container{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.3px;padding:6px 14px;border:1px solid #e9dcc3;background:var(--gold-bg);border-radius:999px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,4.6vw,58px);line-height:1.35;margin:22px 0 18px;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--gold);position:relative}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:520px;margin-bottom:32px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-ctas .btn{height:52px;padding:0 28px;font-size:16px}
+.hero-stats{display:flex;gap:36px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.hero-stats strong{display:block;font-family:var(--serif);font-size:28px;color:var(--ink);line-height:1.2}
+.hero-stats span{font-size:13px;color:var(--muted)}
+
+.hero-visual{position:relative;height:500px}
+.hv-panel{position:absolute;inset:30px 0 0 40px;border-radius:32px;background:linear-gradient(160deg,var(--ink) 0%,#24395a 100%);overflow:hidden}
+.hv-panel::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.035) 46px 47px)}
+.hv-book{position:absolute;border-radius:6px 12px 12px 6px;box-shadow:-10px 18px 40px rgba(0,0,0,.35);overflow:hidden;background:#fff;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.hv-book img{width:100%;height:100%;object-fit:cover}
+.hv-book.b1{width:200px;height:290px;top:70px;right:70px;transform:rotate(-6deg);z-index:3}
+.hv-book.b2{width:180px;height:262px;top:120px;right:250px;transform:rotate(5deg);z-index:2}
+.hv-book.b3{width:160px;height:232px;top:220px;right:150px;transform:rotate(-1deg);z-index:4}
+.hero-visual:hover .b1{transform:rotate(-8deg) translateY(-8px)}
+.hero-visual:hover .b2{transform:rotate(8deg) translateY(-6px)}
+.hv-chip{position:absolute;background:var(--card);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow-hover);display:flex;align-items:center;gap:12px;z-index:5;font-size:14px}
+.hv-chip .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--gold-bg);color:var(--gold)}
+.hv-chip strong{display:block;font-size:14px;line-height:1.3}
+.hv-chip span{color:var(--muted);font-size:12px}
+.hv-chip.c1{bottom:30px;right:-10px}
+.hv-chip.c2{top:0;left:0}
+@media(max-width:960px){
+  .hero .container{grid-template-columns:1fr;gap:40px}
+  .hero-visual{height:420px}
+  .hv-panel{inset:20px 0 0 0}
+  .hv-book.b1{right:auto;left:50%;margin-left:-30px}
+  .hv-book.b2{right:auto;left:50%;margin-left:-190px}
+  .hv-book.b3{right:auto;left:50%;margin-left:-110px}
+  .hv-chip.c1{right:10px}
+}
+@media(max-width:520px){.hero-stats{gap:22px}.hero-stats strong{font-size:22px}}
+
+/* ---------- Trust bar ---------- */
+.trust{border-block:1px solid var(--line);background:var(--card)}
+.trust .container{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust-item{display:flex;align-items:center;gap:14px;padding:24px 20px}
+.trust-item + .trust-item{border-inline-start:1px solid var(--line)}
+.trust-item .ic{width:44px;height:44px;flex:none;border-radius:12px;background:var(--paper-2);display:grid;place-items:center;color:var(--ink)}
+.trust-item strong{display:block;font-size:15px}
+.trust-item span{font-size:13px;color:var(--muted)}
+@media(max-width:860px){.trust .container{grid-template-columns:1fr 1fr}.trust-item:nth-child(3){border-inline-start:0}.trust-item:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:480px){.trust-item{padding:18px 10px;gap:10px}.trust-item .ic{width:38px;height:38px}}
+
+/* ---------- Sections ---------- */
+.section{padding:96px 0}
+.section.alt{background:var(--paper-2)}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:44px}
+.sec-head .kicker{font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.4px;margin-bottom:10px}
+.sec-head h2{font-family:var(--serif);font-weight:700;font-size:clamp(28px,3.2vw,40px);line-height:1.35}
+.sec-head p{color:var(--muted);margin-top:8px;max-width:560px}
+.link-more{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--ink);border-bottom:1px solid var(--gold);padding-bottom:2px;white-space:nowrap}
+.link-more:hover{color:var(--gold)}
+@media(max-width:640px){.section{padding:64px 0}.sec-head{flex-direction:column;align-items:flex-start}}
+
+/* ---------- Categories ---------- */
+.cats{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px}
+.cat{position:relative;border-radius:var(--r-lg);overflow:hidden;min-height:260px;padding:30px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;isolation:isolate;transition:transform .35s}
+.cat:hover{transform:translateY(-4px)}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s}
+.cat:hover img{transform:scale(1.05)}
+.cat::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(15,27,45,.92) 10%,rgba(15,27,45,.25) 70%)}
+.cat .count{font-size:13px;color:var(--gold-2);font-weight:600}
+.cat h3{font-family:var(--serif);font-size:26px;line-height:1.4;margin:4px 0 6px}
+.cat p{font-size:14px;color:#d3dae6;max-width:300px}
+.cat .arrow{position:absolute;top:24px;left:24px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);display:grid;place-items:center;transition:.3s}
+.cat:hover .arrow{background:var(--gold)}
+.cat.big{grid-row:span 2;min-height:540px}
+.cat.light{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.cat.light::before{display:none}
+.cat.light img{object-fit:contain;padding:28px 28px 120px}
+.cat.light .count{color:var(--gold)}
+.cat.light .arrow{background:var(--paper-2)}
+.cat.plain{background:linear-gradient(135deg,var(--gold),#9c7230)}
+.cat.plain::before{display:none}
+.cat.books-bg{background:var(--ink)}
+@media(max-width:860px){.cats{grid-template-columns:1fr 1fr}.cat.big{grid-column:span 2;grid-row:auto;min-height:320px}}
+@media(max-width:520px){.cats{grid-template-columns:1fr}.cat.big,.cat.plain{grid-column:auto!important}}
+
+/* ---------- Product cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media(max-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr);gap:14px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .3s,transform .3s,border-color .3s}
+.card:hover{box-shadow:var(--shadow-hover);transform:translateY(-4px);border-color:transparent}
+.card-media{position:relative;aspect-ratio:4/5;background:linear-gradient(180deg,var(--paper-2),#ece6da);display:grid;place-items:center;padding:28px;overflow:hidden}
+.card-media img{max-height:100%;width:auto;object-fit:contain;filter:drop-shadow(-6px 12px 18px rgba(15,27,45,.22));transition:transform .5s}
+.card:hover .card-media img{transform:translateY(-4px) scale(1.03)}
+.card-media.square{aspect-ratio:1/1;background:#fff;padding:20px}
+.card-media.square img{filter:none}
+.tag{position:absolute;top:14px;right:14px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--card);color:var(--green);border:1px solid #d7eadf}
+.tag.sale{background:var(--red);color:#fff;border-color:var(--red)}
+.fav{position:absolute;top:12px;left:12px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;opacity:0;transform:translateY(-4px);transition:.25s}
+.card:hover .fav{opacity:1;transform:none}
+.card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-cat{font-size:12px;color:var(--gold);font-weight:600}
+.card-title{font-weight:600;font-size:16px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:50px}
+.card-meta{font-size:13px;color:var(--muted)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:14px;gap:10px}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price b{font-size:19px;font-weight:700}
+.price b small{font-size:13px;font-weight:500;margin-inline-start:3px;color:var(--muted)}
+.price s{font-size:13px;color:var(--muted)}
+.add{width:42px;height:42px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none;transition:.2s}
+.add:hover{background:var(--gold)}
+.add.done{background:var(--green)}
+@media(max-width:520px){.card-body{padding:14px}.card-title{font-size:14px;min-height:44px}.price b{font-size:16px}.add{width:38px;height:38px}}
+
+/* ---------- Bundle banner ---------- */
+.bundle{margin-top:56px;border-radius:var(--r-lg);background:var(--ink);color:#fff;display:grid;grid-template-columns:1.2fr 1fr;overflow:hidden;position:relative}
+.bundle-text{padding:52px}
+.bundle-text .kicker{color:var(--gold-2);font-size:13px;font-weight:600}
+.bundle-text h3{font-family:var(--serif);font-size:clamp(26px,3vw,36px);line-height:1.4;margin:10px 0 12px}
+.bundle-text p{color:#b9c3d3;margin-bottom:26px;max-width:440px}
+.bundle-num{font-family:var(--serif);font-size:96px;line-height:1;color:var(--gold-2)}
+.bundle-visual{position:relative;display:flex;align-items:center;justify-content:center;gap:0;padding:40px}
+.bundle-visual img{width:110px;border-radius:4px 8px 8px 4px;box-shadow:-8px 14px 30px rgba(0,0,0,.4);margin-inline-start:-34px}
+.bundle-visual img:nth-child(odd){transform:translateY(16px)}
+@media(max-width:860px){.bundle{grid-template-columns:1fr}.bundle-text{padding:36px 28px}.bundle-visual{padding:0 28px 40px}.bundle-visual img{width:84px}}
+
+/* ---------- Electronics feature ---------- */
+.feature{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}
+.feature-main{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.feature-main img{aspect-ratio:1;object-fit:contain}
+.feature-main h3{font-size:22px;line-height:1.5;margin:8px 0 10px}
+.feature-main p{color:var(--muted);font-size:15px;margin-bottom:18px}
+.feature-side{display:grid;gap:24px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;display:flex;gap:18px;align-items:center;transition:.3s}
+.mini:hover{box-shadow:var(--shadow-hover);border-color:transparent}
+.mini img{width:120px;height:120px;object-fit:contain;flex:none;border-radius:12px;background:#fff}
+.mini h4{font-size:16px;line-height:1.5;margin:4px 0 10px}
+@media(max-width:960px){.feature{grid-template-columns:1fr}}
+@media(max-width:520px){.feature-main{grid-template-columns:1fr;padding:24px}.mini img{width:88px;height:88px}}
+
+/* ---------- Why / steps ---------- */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.why-item{background:var(--card);padding:36px 32px}
+.why-item .ic{width:48px;height:48px;border-radius:14px;background:var(--gold-bg);color:var(--gold);display:grid;place-items:center;margin-bottom:18px}
+.why-item h3{font-size:18px;margin-bottom:6px}
+.why-item p{color:var(--muted);font-size:15px}
+@media(max-width:860px){.why{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.why{grid-template-columns:1fr}.why-item{padding:26px 22px}}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
+.step{position:relative;padding-top:56px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:0;right:0;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--gold-2);font-family:var(--serif);font-weight:700;display:grid;place-items:center}
+.step::after{content:"";position:absolute;top:20px;right:52px;left:-12px;height:1px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 12px)}
+.step:last-child::after{display:none}
+.step h4{font-size:17px;margin-bottom:6px}
+.step p{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}.step::after{display:none}}
+
+/* ---------- Reviews ---------- */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.review{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px;display:flex;flex-direction:column;gap:16px}
+.stars{color:var(--gold);letter-spacing:2px;font-size:15px}
+.review blockquote{font-family:var(--serif);font-size:18px;line-height:1.85;color:var(--ink)}
+.review footer{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;font-weight:700;color:var(--ink-soft)}
+.review footer strong{display:block;font-size:15px}
+.review footer span{font-size:13px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:20px}
+@media(max-width:960px){.reviews{grid-template-columns:1fr}}
+
+/* ---------- CTA band ---------- */
+.cta-band{background:linear-gradient(135deg,var(--ink),#22385a);color:#fff;border-radius:32px;padding:64px;display:flex;align-items:center;justify-content:space-between;gap:32px;position:relative;overflow:hidden}
+.cta-band::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;left:-120px;bottom:-200px;border:1px solid rgba(212,169,90,.3)}
+.cta-band h2{font-family:var(--serif);font-size:clamp(26px,3vw,38px);line-height:1.4}
+.cta-band p{color:#b9c3d3;margin-top:8px}
+.cta-band .actions{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.btn-wa{background:#fff;color:var(--ink)}
+.btn-wa:hover{background:var(--gold-bg)}
+@media(max-width:860px){.cta-band{flex-direction:column;align-items:flex-start;padding:40px 28px}}
+
+/* ---------- Footer ---------- */
+.footer{background:var(--ink);color:#aab4c5;padding:72px 0 28px;margin-top:96px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.footer .brand-name{color:#fff}
+.footer p{font-size:14px;margin-top:16px;max-width:300px}
+.footer h5{color:#fff;font-size:15px;margin-bottom:16px}
+.footer ul{list-style:none;display:grid;gap:10px;font-size:14px}
+.footer a:hover{color:var(--gold-2)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding-top:24px;display:flex;justify-content:space-between;font-size:13px;flex-wrap:wrap;gap:12px}
+.pay{display:flex;gap:8px}
+.pay span{padding:4px 10px;border:1px solid rgba(255,255,255,.15);border-radius:6px;font-size:12px}
+@media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="preview-ribbon">🎨 نموذج معاينة للتصميم الجديد فقط — لا يؤثر على الموقع الحالي</div>
+
+<div class="topstrip">
+  <div class="container">
+    <div class="ts-items">
+      <span>🚚 توصيل إلى 58 ولاية خلال 24–48 ساعة</span>
+      <span>💳 الدفع عند الاستلام أو CCP / BaridiMob</span>
+    </div>
+    <a href="tel:+213555491316" dir="ltr">0555 49 13 16</a>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container">
+    <a href="#" class="brand">
+      <span class="brand-mark">د</span>
+      <span class="brand-name">Derradj Shop<small>كتب · إلكترونيات</small></span>
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="#" class="active">الرئيسية</a>
+      <a href="#books">الكتب</a>
+      <a href="#electronics">الإلكترونيات</a>
+      <a href="#why">من نحن</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" aria-label="بحث">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="السلة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="badge" id="cartCount">0</span>
+      </button>
+      <a href="#" class="btn btn-primary btn-sm hide-m">اطلب الآن</a>
+      <button class="icon-btn menu-btn" aria-label="القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">متجر جزائري للقرّاء والطلبة</span>
+      <h1>اقرأ أكثر، وتعلّم أعمق —<br>مع <em>كتب مختارة</em> بعناية</h1>
+      <p class="lead">كتب في تطوير الذات، علم النفس، الإدارة والأعمال، وإلكترونيات عملية لدراستك وعملك — تصلك إلى باب بيتك في كل ولايات الجزائر.</p>
+      <div class="hero-ctas">
+        <a href="#books" class="btn btn-primary">تصفّح الكتب</a>
+        <a href="#electronics" class="btn btn-ghost">الإلكترونيات</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>+60</strong><span>عنوان مختار</span></div>
+        <div><strong>58</strong><span>ولاية نوصل إليها</span></div>
+        <div><strong>24–48h</strong><span>مدة التوصيل</span></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal" aria-hidden="true">
+      <div class="hv-panel"></div>
+      <div class="hv-book b2"><img src="books/al-sannara/main.webp" alt=""></div>
+      <div class="hv-book b1"><img src="books/atomic-habits/main.webp" alt=""></div>
+      <div class="hv-book b3"><img src="books/al-rahib-allathi-baa/main.webp" alt=""></div>
+      <div class="hv-chip c2"><span class="ic">★</span><div><strong>الأكثر طلباً</strong><span>العادات الذرية</span></div></div>
+      <div class="hv-chip c1"><span class="ic">🛡</span><div><strong>ضمان كامل</strong><span>استرجاع أو استبدال</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust">
+  <div class="container">
+    <div class="trust-item"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></span><div><strong>توصيل سريع</strong><span>58 ولاية</span></div></div>
+    <div class="trust-item"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></span><div><strong>دفع مرن</strong><span>عند الاستلام أو مسبقاً</span></div></div>
+    <div class="trust-item"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><strong>ضمان موثوق</strong><span>استرجاع المال</span></div></div>
+    <div class="trust-item"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg></span><div><strong>دعم متواصل</strong><span>طوال الأسبوع</span></div></div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">الأقسام</div>
+        <h2>ابدأ من حيث يهمّك</h2>
+      </div>
+    </div>
+    <div class="cats">
+      <a href="#books" class="cat big books-bg reveal">
+        <img src="books/7-habits/main.webp" alt="" style="object-fit:contain;padding:60px 60px 200px;opacity:.9">
+        <span class="arrow">←</span>
+        <span class="count">+60 عنواناً</span>
+        <h3>الكتب</h3>
+        <p>تطوير الذات، علم النفس، الإدارة، الفلسفة والروايات الملهمة.</p>
+      </a>
+      <a href="#electronics" class="cat light reveal">
+        <img src="Electronique/airpods/soundcore-r50i-nc-true-wireless-earbuds/main.webp" alt="">
+        <span class="arrow">←</span>
+        <span class="count">سماعات وصوتيات</span>
+        <h3>السماعات</h3>
+      </a>
+      <a href="#electronics" class="cat light reveal">
+        <img src="Electronique/power-bank/hoco-j123c-60000mah-power-bank-pd-20w/main.webp" alt="">
+        <span class="arrow">←</span>
+        <span class="count">طاقة متنقلة</span>
+        <h3>البطاريات المحمولة</h3>
+      </a>
+      <a href="#bundle" class="cat plain reveal" style="grid-column:span 2;min-height:260px">
+        <span class="arrow">←</span>
+        <span class="count" style="color:#fff">عرض خاص</span>
+        <h3>باقات الكتب — خصم 20٪</h3>
+        <p style="color:#fbf3e4">اختر أي 5 كتب واحصل على الخصم تلقائياً.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKS -->
+<section class="section alt" id="books">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">مكتبة Derradj</div>
+        <h2>اختيارات تستحق وقتك</h2>
+        <p>كتب مختارة في تطوير الذات، علم النفس، الإدارة والعلوم.</p>
+      </div>
+      <a href="#" class="link-more">كل الكتب ←</a>
+    </div>
+    <div class="grid">
+      <article class="card reveal">
+        <div class="card-media"><span class="tag">متوفر</span><button class="fav" aria-label="المفضلة">♡</button><img src="books/atomic-habits/main.webp" alt="العادات الذرية" loading="lazy"></div>
+        <div class="card-body"><span class="card-cat">تطوير الذات</span><h3 class="card-title">العادات الذرية</h3><span class="card-meta">جيمس كلير</span>
+          <div class="card-foot"><div class="price"><b>950<small>دج</small></b></div><button class="add" aria-label="أضف للسلة">+</button></div></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-media"><span class="tag">متوفر</span><button class="fav" aria-label="المفضلة">♡</button><img src="books/al-rahib-allathi-baa/main.webp" alt="الراهب الذي باع سيارته الفيراري" loading="lazy"></div>
+        <div class="card-body"><span class="card-cat">تطوير الذات</span><h3 class="card-title">الراهب الذي باع سيارته الفيراري</h3><span class="card-meta">روبن شارما</span>
+          <div class="card-foot"><div class="price"><b>950<small>دج</small></b></div><button class="add" aria-label="أضف للسلة">+</button></div></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-media"><span class="tag">متوفر</span><button class="fav" aria-label="المفضلة">♡</button><img src="books/al-sannara/main.webp" alt="السنارة" loading="lazy"></div>
+        <div class="card-body"><span class="card-cat">الإدارة والأعمال</span><h3 class="card-title">السنارة: كل شيء عن ريادة الأعمال الابتكارية</h3><span class="card-meta">البروفيسور مير أحمد</span>
+          <div class="card-foot"><div class="price"><b>1,300<small>دج</small></b></div><button class="add" aria-label="أضف للسلة">+</button></div></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-media"><span class="tag">متوفر</span><button class="fav" aria-label="المفضلة">♡</button><img src="books/6-sales-skills/main.webp" alt="6 مهارات في البيع" loading="lazy"></div>
+        <div class="card-body"><span class="card-cat">الإدارة والأعمال</span><h3 class="card-title">6 مهارات لتحقيق مبيعات مختلفة مذهلة</h3><span class="card-meta">ديل ميريل وآخرون</span>
+          <div class="card-foot"><div class="price"><b>1,400<small>دج</small></b></div><button class="add" aria-label="أضف للسلة">+</button></div></div>
+      </article>
+    </div>
+
+    <div class="bundle reveal" id="bundle">
+      <div class="bundle-text">
+        <div class="kicker">باقات الكتب</div>
+        <h3>اختر 5 كتب بنفسك<br>ووفّر على المجموع</h3>
+        <p>اصنع باقتك الخاصة من أي عناوين في المكتبة، ويُطبَّق الخصم تلقائياً في السلة.</p>
+        <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+          <span class="bundle-num">20٪</span>
+          <a href="#" class="btn btn-gold">ابنِ باقتك</a>
+        </div>
+      </div>
+      <div class="bundle-visual" aria-hidden="true">
+        <img src="books/atomic-habits/main.webp" alt="">
+        <img src="books/7-habits/main.webp" alt="">
+        <img src="books/art-of-seduction/main.webp" alt="">
+        <img src="books/al-sannara/main.webp" alt="">
+        <img src="books/6-sales-skills/main.webp" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ELECTRONICS -->
+<section class="section" id="electronics">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">إلكترونيات مختارة</div>
+        <h2>أدوات تُحسّن يومك الدراسي والعملي</h2>
+        <p>إكسسوارات أصلية بضمان، بأسعار مناسبة.</p>
+      </div>
+      <a href="#" class="link-more">كل الإلكترونيات ←</a>
+    </div>
+    <div class="feature">
+      <article class="feature-main reveal">
+        <img src="Electronique/power-bank/hoco-j123c-60000mah-power-bank-pd-20w/main.webp" alt="HOCO J123C 60000mAh" loading="lazy">
+        <div>
+          <span class="tag sale" style="position:static;display:inline-block">-10%</span>
+          <h3 dir="ltr" style="text-align:right">HOCO J123C 60000mAh<br>Power Bank PD 20W</h3>
+          <p>بطارية بسعة ضخمة تدعم الشحن السريع PD 20W مع شاشة رقمية — رفيقك في السفر وأيام الدراسة الطويلة.</p>
+          <div class="price" style="margin-bottom:18px"><b>9,900<small>دج</small></b><s>11,000 دج</s></div>
+          <button class="btn btn-primary add-big">أضف للسلة</button>
+        </div>
+      </article>
+      <div class="feature-side">
+        <article class="mini reveal">
+          <img src="Electronique/airpods/soundcore-r50i-nc-true-wireless-earbuds/main.webp" alt="Soundcore R50i NC" loading="lazy">
+          <div style="flex:1"><span class="card-cat">سماعات</span><h4 dir="ltr" style="text-align:right">Soundcore R50i NC</h4>
+            <div class="card-foot" style="padding:0"><div class="price"><b>5,200<small>دج</small></b><s>5,800</s></div><button class="add" aria-label="أضف للسلة">+</button></div></div>
+        </article>
+        <article class="mini reveal">
+          <img src="Electronique/power-bank/hoco-j132a-20000mah-power-bank/main.webp" alt="Hoco J132A 20000mAh" loading="lazy">
+          <div style="flex:1"><span class="card-cat">بطاريات محمولة</span><h4 dir="ltr" style="text-align:right">Hoco J132A 20000mAh</h4>
+            <div class="card-foot" style="padding:0"><div class="price"><b>4,500<small>دج</small></b></div><button class="add" aria-label="أضف للسلة">+</button></div></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="section alt" id="why">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">لماذا Derradj Shop</div>
+        <h2>تجربة شراء هادئة وموثوقة</h2>
+      </div>
+    </div>
+    <div class="why reveal">
+      <div class="why-item"><span class="ic">✦</span><h3>منتجات مختارة بعناية</h3><p>كل عنوان وكل منتج مختار بناءً على جودته وقيمته الحقيقية.</p></div>
+      <div class="why-item"><span class="ic">◈</span><h3>أسعار منافسة</h3><p>أسعار مناسبة لكل الميزانيات مع الحفاظ على جودة الطباعة.</p></div>
+      <div class="why-item"><span class="ic">⛨</span><h3>ضمان كامل</h3><p>منتج تالف؟ نسترجع المال أو نرسل بديلاً — بشفافية تامة.</p></div>
+      <div class="why-item"><span class="ic">➜</span><h3>توصيل سريع</h3><p>خلال 24 إلى 48 ساعة إلى جميع ولايات الجزائر الـ58.</p></div>
+      <div class="why-item"><span class="ic">▣</span><h3>دفع مرن</h3><p>CCP / BaridiMob مسبقاً، أو نقداً عند استلام طلبك.</p></div>
+      <div class="why-item"><span class="ic">❝</span><h3>خدمة عملاء قريبة</h3><p>نساعدك في اختيار الكتاب المناسب ونجيب عن كل استفساراتك.</p></div>
+    </div>
+
+    <div class="sec-head reveal" style="margin-top:88px">
+      <div>
+        <div class="kicker">كيف تطلب</div>
+        <h2>أربع خطوات فقط</h2>
+      </div>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><h4>اختر منتجك</h4><p>تصفّح الكتب والإلكترونيات واطّلع على التفاصيل.</p></div>
+      <div class="step"><h4>أضفه للسلة</h4><p>واملأ اسمك، رقم هاتفك وعنوان التوصيل.</p></div>
+      <div class="step"><h4>اختر طريقة الدفع</h4><p>مسبقاً عبر CCP / BaridiMob أو عند الاستلام.</p></div>
+      <div class="step"><h4>استلم خلال 24–48h</h4><p>يصلك طلبك في حالة ممتازة مع ضمان كامل.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">آراء القرّاء</div>
+        <h2>ماذا قال عملاؤنا؟</h2>
+      </div>
+    </div>
+    <div class="reviews">
+      <figure class="review reveal"><div class="stars">★★★★★</div><blockquote>«نص مراجعة حقيقية من قاعدة البيانات يظهر هنا بخط أنيق ومريح للقراءة.»</blockquote><footer><span class="avatar">أ</span><div><strong>اسم العميل</strong><span>الولاية</span></div></footer></figure>
+      <figure class="review reveal"><div class="stars">★★★★★</div><blockquote>«في الموقع الفعلي ستُحمَّل المراجعات من Supabase كما هو الحال الآن.»</blockquote><footer><span class="avatar">س</span><div><strong>اسم العميل</strong><span>الولاية</span></div></footer></figure>
+      <figure class="review reveal"><div class="stars">★★★★★</div><blockquote>«هذه البطاقات لعرض الشكل فقط — بدون نصوص مختلقة.»</blockquote><footer><span class="avatar">م</span><div><strong>اسم العميل</strong><span>الولاية</span></div></footer></figure>
+    </div>
+    <p class="note">نصوص المراجعات هنا نماذج للشكل فقط.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="container" id="contact">
+  <div class="cta-band reveal">
+    <div>
+      <h2>محتار في اختيار كتابك القادم؟</h2>
+      <p>راسلنا وسنقترح عليك ما يناسب اهتمامك — فريقنا متاح طوال الأسبوع.</p>
+    </div>
+    <div class="actions">
+      <a href="https://wa.me/213555491316" class="btn btn-wa">واتساب</a>
+      <a href="tel:+213555491316" class="btn btn-gold" dir="ltr">0555 49 13 16</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="brand"><span class="brand-mark">د</span><span class="brand-name">Derradj Shop</span></a>
+        <p>متجر جزائري أونلاين للكتب المختارة والإلكترونيات، مع توصيل إلى جميع ولايات الجزائر.</p>
+      </div>
+      <div><h5>تسوّق</h5><ul><li><a href="#">الكتب</a></li><li><a href="#">الإلكترونيات</a></li><li><a href="#">باقات الكتب</a></li></ul></div>
+      <div><h5>المساعدة</h5><ul><li><a href="#">التوصيل</a></li><li><a href="#">الدفع</a></li><li><a href="#">سياسة الاسترجاع</a></li><li><a href="#">الأسئلة الشائعة</a></li></ul></div>
+      <div><h5>تواصل</h5><ul><li dir="ltr" style="text-align:right">0555 49 13 16</li><li>derradjshop@gmail.com</li><li>الجزائر العاصمة</li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Derradj Shop — جميع الحقوق محفوظة</span>
+      <div class="pay"><span>CCP</span><span>BaridiMob</span><span>الدفع عند الاستلام</span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// Demo add-to-cart feedback (preview only)
+let n=0;const badge=document.getElementById('cartCount');
+document.querySelectorAll('.add,.add-big').forEach(b=>b.addEventListener('click',()=>{
+  n++;badge.textContent=n;const t=b.textContent;b.classList.add('done');b.textContent='✓';
+  setTimeout(()=>{b.classList.remove('done');b.textContent=t},1200);
+}));
+</script>
+</body>
+</html>

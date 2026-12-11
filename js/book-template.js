@@ -205,7 +205,7 @@
 
           <div class="trust-badges">
             <div class="trust-badge"><strong>🚚 التوصيل</strong>لكل الجزائر</div>
-            <div class="trust-badge"><strong>💳 الدفع</strong>مسبق أو عند الاستلام</div>
+            <div class="trust-badge"><strong>🏠 الدفع</strong>عند الاستلام</div>
             <div class="trust-badge"><strong>📚 الجودة</strong>كتب مختارة</div>
           </div>
         </div>
@@ -220,7 +220,7 @@
           <h2>📦 معلومات الطلب والتوصيل</h2>
           <p style="color:#475569;line-height:1.9;font-size:14px;margin-bottom:12px;">${orderInfo}</p>
           <ul>
-            <li><strong>طريقة الدفع:</strong> مسبق (CCP / BaridiMob) أو عند الاستلام</li>
+            <li><strong>طريقة الدفع:</strong> الدفع عند الاستلام</li>
             <li><strong>مدة التوصيل:</strong> ${ProductTemplate.SHIPPING_NOTICE_AR_SHORT}</li>
             <li><strong>الضمان:</strong> ضمان كامل — استرجاع المال في حال وجود مشكلة</li>
             <li><strong>السعر:</strong> ${priceFmt} دج</li>

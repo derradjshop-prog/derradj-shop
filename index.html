@@ -634,7 +634,7 @@
       <div class="why-card">
         <div class="why-icon">💳</div>
         <h3>دفع مرن</h3>
-        <p>ادفع مسبقاً بأمان (CCP / BaridiMob) أو اختر الدفع نقداً عند استلام طلبك — الخيار لك.</p>
+        <p>ادفع نقداً عند استلام طلبك — دون أي دفع مسبق.</p>
       </div>
       <div class="why-card">
         <div class="why-icon">💬</div>
@@ -685,7 +685,7 @@
           <div class="delivery-detail-icon">💳</div>
           <div>
             <strong>طريقة الدفع</strong>
-            <p>دفع مسبق آمن عبر CCP / BaridiMob — أو نقداً عند استلام طلبك</p>
+            <p>ادفع نقداً عند استلام طلبك</p>
           </div>
         </div>
 
@@ -720,7 +720,7 @@
           <div class="step-num">3</div>
           <div class="step-content">
             <strong>اختر طريقة الدفع</strong>
-            <p>دفع مسبق (CCP / BaridiMob) أو الدفع نقداً عند الاستلام — الخيار لك</p>
+            <p>الدفع نقداً عند الاستلام</p>
           </div>
         </div>
         <div class="step">
@@ -1083,7 +1083,6 @@
       ? (bookTitles ? bookTitles + " — " + esc(r.package_name) : esc(r.package_name))
       : bookTitles;
 
-    var dateStr   = fmtDate(r.created_at);
     var avgColor  = r.rating >= 4 ? "#059669" : r.rating === 3 ? "#d97706" : "#dc2626";
 
     return '<div class="review-card">' +
@@ -1097,7 +1096,6 @@
         '<div class="reviewer">' +
           '<span class="reviewer-name">' + esc((r.first_name && r.last_name) ? r.first_name + " " + r.last_name : (r.display_name || "—")) + '</span>' +
         '</div>' +
-        (dateStr ? '<span class="review-date">' + esc(dateStr) + '</span>' : '') +
       '</div>' +
     '</div>';
   }
