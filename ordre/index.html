@@ -2694,7 +2694,7 @@ function getShippingCost() {
 
 /* ── الحد الأدنى للكتب: مجموع نسخ الكتب في الطلب ≥ 3 (الباقة = 5 كتب).
    طلب بلا كتب (إلكترونيات فقط) غير معني. نفس القيمة في cart.js و app.js. ── */
-var MIN_BOOKS_PER_ORDER = 3;
+var MIN_BOOKS_PER_ORDER = 1;
 window.MIN_BOOKS_PER_ORDER = MIN_BOOKS_PER_ORDER;
 function getBookCount() {
   var n = 0;

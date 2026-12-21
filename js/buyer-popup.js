@@ -60,7 +60,7 @@
     '<h2 id="bp-t">🚚 أين نوصّل طلبك؟</h2><p class="sub">مرة واحدة فقط ونتذكّرك في المرات القادمة</p>' +
     '<form id="bp-form" novalidate>' +
     '<input class="bp-f" id="bp-name" type="text" autocomplete="name" placeholder="الاسم واللقب">' +
-    '<input class="bp-f" id="bp-phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="رقم الهاتف  05XXXXXXXX" dir="ltr" style="text-align:right">' +
+    '<input class="bp-f" id="bp-phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="رقم الهاتف \u206605XXXXXXXX\u2069" dir="rtl" style="text-align:right">' +
     '<div id="bp-row">' +
     '<button type="button" class="bp-f" id="bp-wilaya"><span>الولاية</span><span>⌄</span></button>' +
     '<button type="button" class="bp-f" id="bp-commune" disabled><span>البلدية</span><span>⌄</span></button>' +

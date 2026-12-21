@@ -241,7 +241,7 @@
   }
   /* الحد الأدنى للكتب في الطلب: مجموع نسخ الكتب ≥ 3 (الباقة = 5 كتب).
      ⚠ نفس القيمة في ordre/index.html (MIN_BOOKS_PER_ORDER). */
-  const MIN_BOOKS = 3;
+  const MIN_BOOKS = 1;
   function bookCountOf (items) {
     const catalog = window.SHOP_CATALOG || [];
     return items.reduce((n, item) => {
