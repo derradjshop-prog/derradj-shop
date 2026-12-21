@@ -1473,6 +1473,66 @@
     @media (max-width: 899px) {
       .ch-section { padding: 12px; }
     }
+
+    /* ══════════ تصميم الصفحة: عمود واحد + شريط تأكيد ثابت (لون #00897b) ══════════ */
+    /* بطاقتا التوصيل: أفقيتان (أيقونة + الاسم + السعر في سطر) */
+    .ch-delivery .dm-grid { grid-template-columns:1fr 1fr; gap:8px; }
+    .ch-delivery .dm-grid .pm-card { flex-direction:row !important; align-items:center; justify-content:flex-start; gap:7px; padding:9px 10px !important; min-height:0; text-align:start; white-space:nowrap; }
+    .ch-delivery .dm-grid .pm-card .pm-check { display:none !important; }
+    .ch-delivery .dm-grid .pm-card .pm-icon { font-size:17px; }
+    .ch-delivery .dm-grid .pm-card .pm-name { font-size:13px; }
+    .ch-delivery .dm-grid .pm-card .dm-price { margin:0 auto 0 0; margin-inline-start:auto; font-size:12.5px !important; margin-top:0; }
+    @media (max-width:420px){ .ch-delivery .dm-grid .pm-card .pm-name{font-size:12px} .ch-delivery .dm-grid .pm-card{padding:8px !important;gap:5px} }
+    /* السماح بتحديد ونسخ النص في صفحة الطلب (style.css يمنعه في بقية الموقع) */
+    body, main.order-page, main.order-page * { -webkit-user-select:text; -moz-user-select:text; user-select:text; }
+    .cs-trigger, .submit-btn, .pm-card { -webkit-user-select:none; user-select:none; }
+    main.order-page { --primary:#00897b; --primary-dark:#00695c; --primary-light:#26a69a; --primary-bg:rgba(0,137,123,.09); }
+    main.order-page .container { max-width: 600px !important; }
+    /* سطر الترويسة الموحّد: أبيض خفيف */
+    .checkout-header { background:#fff !important; border:1px solid #e5e7eb; padding:10px 14px !important; margin-bottom:10px !important; gap:8px 10px; flex-wrap:wrap; }
+    .checkout-header h1 { color:#00695c; font-size:16px; white-space:nowrap; }
+    .header-badges { gap:5px; flex:1; justify-content:flex-end; flex-wrap:nowrap; }
+    .header-badge { background:rgba(0,137,123,.1); border-color:transparent; color:#00695c; font-size:11px; white-space:nowrap; padding:3px 8px; }
+    .shipping-banner { color:#00695c; }
+    .ch-cols, .ch-cols { display:flex !important; flex-direction:column; gap:0; }
+    .ch-col { display:contents !important; }
+    .ch-summary, .ch-guarantee, .ch-payment { display:none !important; } /* الدفع عند الاستلام فقط — مختار تلقائياً ومخفي لتوفير المساحة */
+    .ch-section { border-radius:16px; border:0; box-shadow:0 2px 10px rgba(0,0,0,.05); }
+    .ch-section-title { border-bottom:0; padding-bottom:0; color:#00695c; }
+    .dm-price { display:block; font-size:13px !important; font-weight:800; color:#00897b !important; margin-top:2px; }
+    .pm-card.selected .dm-price { color:#00695c !important; }
+    .pm-card.dm-off { opacity:.45; pointer-events:none; }
+    /* المنتجات: كل منتج في سطر واحد (✕ · الاسم · ×الكمية · المجموع) */
+    .product-row { display:flex !important; flex-direction:row; align-items:center; gap:8px; padding:7px 8px !important; margin-bottom:6px !important; border-radius:11px !important; border:1px solid #e5e7eb !important; box-shadow:none !important; overflow:visible !important; }
+    .product-row .pr-header { order:1; padding:0 !important; flex-shrink:0; }
+    .product-row .pr-num-badge { display:none; }
+    .product-row .pr-delete { width:24px; height:24px; font-size:11px; }
+    .product-row .pr-select-wrap { order:2; flex:1 1 auto; min-width:0; padding:0 !important; overflow:visible !important; }
+    .product-row .pr-select-wrap > label, .product-row .pr-cell > label { display:none !important; }
+    .product-row .pr-cs-trigger { background:none !important; border:0 !important; box-shadow:none !important; padding:0 !important; min-height:0 !important; height:auto !important; font-size:13.5px !important; font-weight:700 !important; color:var(--text) !important; }
+    .product-row .pr-cs-trigger .pr-cs-label { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:block; }
+    .product-row .pr-cs-chevron { display:none !important; }
+    .product-row .pr-bottom-row { display:contents !important; }
+    .product-row .pr-cell { padding:0 !important; border:0 !important; gap:0 !important; flex-direction:row; align-items:center; }
+    .product-row .pr-cell + .pr-cell { border:0 !important; }
+    .product-row .pr-cell:nth-child(1) { order:3; }
+    .product-row .pr-cell:nth-child(1)::before { content:'×'; color:#00695c; font-weight:800; margin-inline-end:2px; font-size:13px; }
+    .product-row .pr-cell:nth-child(2) { display:none !important; }
+    .product-row .pr-cell:nth-child(3) { order:4; }
+    .product-row .pr-qty-input { width:40px !important; padding:2px 0 !important; border:0 !important; border-radius:8px; background:rgba(0,137,123,.1) !important; color:#00695c !important; font-size:13px; font-weight:800; }
+    .product-row .pr-value.is-sub { font-size:13.5px; min-height:0; white-space:nowrap; }
+    /* حتى يعمل position:sticky: لا نريد حاوية تمرير وسيطة (overflow:hidden → auto) */
+    body, main.order-page { overflow-x: clip !important; overflow-y: visible !important; }
+    /* شريط التأكيد: كبسولة عائمة زجاجية */
+    .ch-submit { position:sticky; bottom:8px; z-index:50; max-width:none; margin:8px 0 0; padding:0 4px calc(2px + env(safe-area-inset-bottom)); background:none; box-shadow:none; border-radius:0; }
+    .ch-bar { display:flex; align-items:center; gap:8px; padding:8px; border-radius:22px; background:rgba(255,255,255,.92); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); box-shadow:0 10px 30px rgba(0,0,0,.18); border:1px solid rgba(255,255,255,.7); }
+    .ch-bar-total { display:flex; flex-direction:column; line-height:1.25; padding:0 14px; min-width:100px; }
+    .ch-bar-total small { font-size:10.5px; color:#6b7280; }
+    .ch-bar-total b { font-size:19px; color:#111827; font-weight:900; }
+    .ch-bar .submit-btn { flex:1; margin:0; height:52px; padding:0 14px; border-radius:16px; background:#00897b; box-shadow:none; font-size:16px; }
+    .ch-bar .submit-btn:hover { background:#00695c; transform:none; box-shadow:none; }
+    .ch-submit .form-terms { margin:6px auto 0; font-size:11px; text-align:center; width:fit-content; max-width:100%; padding:3px 12px; border-radius:99px; background:rgba(255,255,255,.88); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); color:#6b7280; }
+    .ch-submit .form-terms a { color:#00897b; }
   </style>
 </head>
 
@@ -1515,20 +1575,16 @@
 <main class="order-page">
   <div class="container" style="max-width:1120px;width:100%;box-sizing:border-box;margin-left:auto;margin-right:auto;padding:0 20px;">
 
-    <!-- ▶ بانر التوصيل -->
-    <div class="shipping-banner">
-      🚚 التوصيل 24-48 ساعة كحد أقصى لجميع ولايات الجزائر الـ 58 — اختر ولايتك لرؤية سعر التوصيل
-    </div>
-
     <div class="order-card" style="padding:0;background:transparent;border:none;box-shadow:none;">
 
-      <!-- رأس الصفحة -->
+      <!-- سطر واحد: العنوان + التوصيل + الشارات -->
       <div class="checkout-header">
         <h1>🛒 تأكيد الطلب</h1>
         <div class="header-badges">
-          <span class="header-badge">🔒 بيانات آمنة</span>
+          <span class="header-badge">🚚 24–48 ساعة · 54 ولاية</span>
+          <span class="header-badge">🔒 آمنة</span>
           <span class="header-badge">💳 دفع مرن</span>
-          <span class="header-badge">🛡️ ضمان كامل</span>
+          <span class="header-badge">🛡️ ضمان</span>
         </div>
       </div>
 
@@ -1564,39 +1620,6 @@
        dir="rtl" style="text-align:right;">
               </div>
               <span class="field-error-msg" id="phoneError">رقم هاتف غير صحيح</span>
-            </div>
-
-            <!-- طريقة التوصيل -->
-            <div class="field-wrap field-full" style="margin-top:4px;">
-              <label style="margin-bottom:10px;display:block;">طريقة التوصيل *</label>
-              <div class="dm-grid" role="radiogroup" aria-label="طريقة التوصيل">
-
-                <label class="pm-card selected" id="dm_home" for="dt_home">
-                  <input type="radio" name="delivery_type" id="dt_home" value="home" checked>
-                  <span class="pm-check">✓</span>
-                  <span class="pm-icon">🏠</span>
-                  <span class="pm-name">توصيل للمنزل</span>
-                  <small>يصلك الكتاب لباب منزلك</small>
-                </label>
-
-                <label class="pm-card" id="dm_office" for="dt_office">
-                  <input type="radio" name="delivery_type" id="dt_office" value="office">
-                  <span class="pm-check">✓</span>
-                  <span class="pm-icon">📮</span>
-                  <span class="pm-name">استلام من أقرب نقطة توصيل</span>
-                  <small>مكتب بريد أو وكالة قريبة</small>
-                </label>
-
-              </div>
-            </div>
-
-            <!-- العنوان -->
-            <div class="field-wrap field-full">
-              <label for="addressInput">العنوان *</label>
-              <input type="text" id="addressInput" name="address"
-                     placeholder="الشارع، رقم المبنى، الحي، الرمز البريدي..."
-                     autocomplete="street-address">
-              <span class="field-error-msg">يرجى إدخال العنوان</span>
             </div>
 
             <!-- الولاية (dropdown ثنائي اللغة) -->
@@ -1647,6 +1670,39 @@
                 <input type="hidden" id="communeHidden" name="بلدية">
               </div>
               <span class="field-error-msg" id="communeError">يرجى اختيار البلدية</span>
+            </div>
+
+            <!-- طريقة التوصيل -->
+            <div class="field-wrap field-full" style="margin-top:4px;">
+              <label style="margin-bottom:10px;display:block;">طريقة التوصيل *</label>
+              <div class="dm-grid" role="radiogroup" aria-label="طريقة التوصيل">
+
+                <label class="pm-card selected" id="dm_home" for="dt_home">
+                  <input type="radio" name="delivery_type" id="dt_home" value="home" checked>
+                  <span class="pm-check">✓</span>
+                  <span class="pm-icon">🏠</span>
+                  <span class="pm-name">للمنزل</span>
+                  <small class="dm-price" id="dmPriceHome">اختر الولاية</small>
+                </label>
+
+                <label class="pm-card" id="dm_office" for="dt_office">
+                  <input type="radio" name="delivery_type" id="dt_office" value="office">
+                  <span class="pm-check">✓</span>
+                  <span class="pm-icon">🏢</span>
+                  <span class="pm-name">مكتب ZR Express</span>
+                  <small class="dm-price" id="dmPriceOffice">اختر الولاية</small>
+                </label>
+
+              </div>
+            </div>
+
+            <!-- العنوان -->
+            <div class="field-wrap field-full">
+              <label for="addressInput">العنوان *</label>
+              <input type="text" id="addressInput" name="address"
+                     placeholder="الشارع، رقم المبنى، الحي، الرمز البريدي..."
+                     autocomplete="street-address">
+              <span class="field-error-msg">يرجى إدخال العنوان</span>
             </div>
 
           </div>
@@ -1756,7 +1812,7 @@
 
         <!-- ══════════════ التوصيل والضمان (مختصر) ══════════════ -->
         <div class="delivery-guarantee-box ch-guarantee">
-          <span class="dg-chip">🚚 توصيل 24–48 ساعة لكل الولايات الـ58</span>
+          <span class="dg-chip">🚚 توصيل 24–48 ساعة لكل الولايات الـ54</span>
           <span class="dg-chip">🛡️ استرجاع أو استبدال عند التلف</span>
           <span class="dg-chip dg-chip--ok">✅ ضمان كامل على كل طلب</span>
         </div>
@@ -1766,9 +1822,12 @@
 
         <div class="ch-submit">
         <!-- ══════════════ زر التأكيد ══════════════ -->
-        <button type="submit" class="submit-btn" id="submitBtn">
-          ✅ تأكيد الطلب
-        </button>
+        <div class="ch-bar">
+          <div class="ch-bar-total"><small id="barTotalLabel">الإجمالي</small><b id="barTotal" dir="ltr">0 دج</b></div>
+          <button type="submit" class="submit-btn" id="submitBtn">
+            ✅ تأكيد الطلب
+          </button>
+        </div>
 
         <p class="form-terms">
           بالضغط على "تأكيد الطلب" فأنت توافق على
@@ -1854,96 +1913,96 @@ window.PRODUCTS_CATALOG = [
   { name: "Electronics Components Kit",          shortName: "Electronics Components Kit",        price: 7000, hidden: true,  available: true },
   { name: "YNINCH Super Learning Kit Arduino",   shortName: "YNINCH Super Learning Kit",         price: 7300, hidden: true,  available: true },
   /* ── الكتب (index يتطابق مع catalogId في cart.js) ────────────── */
-  { category: 'books', name: "العادات السبع للناس الأكثر فعالية",         shortName: "العادات السبع",              price: 1400, available: true, paymentUrl: null },
-  { category: 'books', name: "العادات الذرية",                             shortName: "العادات الذرية",             price:  950, available: true, paymentUrl: null },
-  { category: 'books', name: "قاعدة الـ 333",                              shortName: "قاعدة الـ 333",              price: 1350, available: true, paymentUrl: null },
+  { category: 'books', name: "العادات السبع للناس الأكثر فعالية",         shortName: "العادات السبع",              price: 1550, available: true, paymentUrl: null },
+  { category: 'books', name: "العادات الذرية",                             shortName: "العادات الذرية",             price: 1100, available: true, paymentUrl: null },
+  { category: 'books', name: "قاعدة الـ 333",                              shortName: "قاعدة الـ 333",              price: 1500, available: true, paymentUrl: null },
   { category: 'books', name: "الأثر المذهل للعادات البسيطة (قديم)",         shortName: "الأثر المذهل (قديم)",       price: 1200, hidden: true,  available: true, paymentUrl: null },
-  { category: 'books', name: "متعة عدم الكمال",                            shortName: "متعة عدم الكمال",           price: 1800, available: true, paymentUrl: null },
-  { category: 'books', name: "الشجاعة تنادي",                              shortName: "الشجاعة تنادي",             price: 1300, available: true, paymentUrl: null },
-  { category: 'books', name: "قوة الآن",                                   shortName: "قوة الآن",                  price: 1100, available: true, paymentUrl: null },
+  { category: 'books', name: "متعة عدم الكمال",                            shortName: "متعة عدم الكمال",           price: 1950, available: true, paymentUrl: null },
+  { category: 'books', name: "الشجاعة تنادي",                              shortName: "الشجاعة تنادي",             price: 1450, available: true, paymentUrl: null },
+  { category: 'books', name: "قوة الآن",                                   shortName: "قوة الآن",                  price: 1250, available: true, paymentUrl: null },
   { category: 'books', name: "بروباغندا",                                  shortName: "بروباغندا",                 price: 1100, available: true, paymentUrl: null },
-  { category: 'books', name: "فوضى الإدارة",                               shortName: "فوضى الإدارة",              price: 1600, available: true, paymentUrl: null },
-  { category: 'books', name: "السعادة الحقيقية والسعادة الزائفة",          shortName: "السعادة الحقيقية",          price: 1600, available: true, paymentUrl: null },
+  { category: 'books', name: "فوضى الإدارة",                               shortName: "فوضى الإدارة",              price: 1750, available: true, paymentUrl: null },
+  { category: 'books', name: "السعادة الحقيقية والسعادة الزائفة",          shortName: "السعادة الحقيقية",          price: 1750, available: true, paymentUrl: null },
   { category: 'books', name: "مسارات السعادة",                             shortName: "مسارات السعادة",            price: 1300, available: true, paymentUrl: null },
-  { category: 'books', name: "في عالم الأشباح الجائعة",                    shortName: "الأشباح الجائعة",           price: 1800, available: true, paymentUrl: null },
-  { category: 'books', name: "تاريخ موجز للزمان",                          shortName: "تاريخ موجز للزمان",         price: 1200, available: true, paymentUrl: null },
+  { category: 'books', name: "في عالم الأشباح الجائعة",                    shortName: "الأشباح الجائعة",           price: 1950, available: true, paymentUrl: null },
+  { category: 'books', name: "تاريخ موجز للزمان",                          shortName: "تاريخ موجز للزمان",         price: 1350, available: true, paymentUrl: null },
   { category: 'books', name: "الجسد لا ينسى",                              shortName: "الجسد لا ينسى",             price: 1800, hidden: true,  available: true, paymentUrl: null },
-  { category: 'books', name: "متعة أن تكون في الثلاثين",                   shortName: "متعة أن تكون في الثلاثين", price:  950, available: true, paymentUrl: null },
-  { category: 'books', name: "كن مع الشخص الذي يجعلك سعيداً",             shortName: "كن مع من يجعلك سعيداً",    price: 1200, available: true, paymentUrl: null },
+  { category: 'books', name: "متعة أن تكون في الثلاثين",                   shortName: "متعة أن تكون في الثلاثين", price: 1100, available: true, paymentUrl: null },
+  { category: 'books', name: "كن مع الشخص الذي يجعلك سعيداً",             shortName: "كن مع من يجعلك سعيداً",    price: 1350, available: true, paymentUrl: null },
   { category: 'books', name: "الثالوث المظلم",                             shortName: "الثالوث المظلم",            price: 1200, hidden: true,  available: true, paymentUrl: null },
   { category: 'books', name: "كيف تتقن فن البيع",                          shortName: "فن البيع",                  price: 1500, hidden: true,  available: true, paymentUrl: null },
-  { category: 'books', name: "الذكاء العاطفي",                             shortName: "الذكاء العاطفي",            price: 1600, available: true, paymentUrl: null },
+  { category: 'books', name: "الذكاء العاطفي",                             shortName: "الذكاء العاطفي",            price: 1750, available: true, paymentUrl: null },
   { category: 'books', name: "كيف تبيع أي شيء لأي إنسان",                 shortName: "كيف تبيع أي شيء",          price: 1100, available: true, paymentUrl: null },
-  { category: 'books', name: "كيف تسوق نفسك",                              shortName: "كيف تسوق نفسك",             price: 1700, available: true, paymentUrl: null },
-  { category: 'books', name: "كيف تتقن إتمام الصفقات",                     shortName: "إتمام الصفقات",              price: 1500, available: true, paymentUrl: null },
-  { category: 'books', name: "سيكولوجية المال",                             shortName: "سيكولوجية المال",           price: 1600, available: true, paymentUrl: null },
-  { category: 'books', name: "العقل الباطن",                                shortName: "العقل الباطن",               price:  950, available: true, paymentUrl: null },
-  { category: 'books', name: "فن اللامبالاة",                               shortName: "فن اللامبالاة",              price:  900, available: true, paymentUrl: null },
-  { category: 'books', name: "سيكولوجية الجماهير",                          shortName: "سيكولوجية الجماهير",         price:  750, available: true, paymentUrl: null },
-  { category: 'books', name: "السنن النفسية لتطور الأمم",                   shortName: "السنن النفسية للأمم",         price: 1300, available: true, paymentUrl: null },
-  { category: 'books', name: "الآراء والمعتقدات",                           shortName: "الآراء والمعتقدات",          price: 1550, available: true, paymentUrl: null },
-  { category: 'books', name: "الذكر العقلاني: الذكورة الإيجابية",           shortName: "الذكر العقلاني",             price: 2100, available: true, paymentUrl: null },
-  { category: 'books', name: "6 مهارات لتحقيق مبيعات مختلفة مذهلة",        shortName: "6 مهارات مبيعات",            price: 1400, available: true, paymentUrl: null },
-  { category: 'books', name: "الأثر المذهل للعادات البسيطة",                shortName: "الأثر المذهل للعادات",       price: 1800, available: true, paymentUrl: null },
-  { category: 'books', name: "العادات السبع للمراهقين الأكثر فعالية",      shortName: "العادات السبع للمراهقين",     price: 1100, available: true, paymentUrl: null },
-  { category: 'books', name: "القائد في داخلي",                            shortName: "القائد في داخلي",             price: 1300, available: true, paymentUrl: null },
-  { category: 'books', name: "الأنوثة المظلمة",                            shortName: "الأنوثة المظلمة",             price:  800, available: true, paymentUrl: null },
+  { category: 'books', name: "كيف تسوق نفسك",                              shortName: "كيف تسوق نفسك",             price: 1850, available: true, paymentUrl: null },
+  { category: 'books', name: "كيف تتقن إتمام الصفقات",                     shortName: "إتمام الصفقات",              price: 1650, available: true, paymentUrl: null },
+  { category: 'books', name: "سيكولوجية المال",                             shortName: "سيكولوجية المال",           price: 1750, available: true, paymentUrl: null },
+  { category: 'books', name: "العقل الباطن",                                shortName: "العقل الباطن",               price: 1100, available: true, paymentUrl: null },
+  { category: 'books', name: "فن اللامبالاة",                               shortName: "فن اللامبالاة",              price: 1050, available: true, paymentUrl: null },
+  { category: 'books', name: "سيكولوجية الجماهير",                          shortName: "سيكولوجية الجماهير",         price: 900, available: true, paymentUrl: null },
+  { category: 'books', name: "السنن النفسية لتطور الأمم",                   shortName: "السنن النفسية للأمم",         price: 1450, available: true, paymentUrl: null },
+  { category: 'books', name: "الآراء والمعتقدات",                           shortName: "الآراء والمعتقدات",          price: 1700, available: true, paymentUrl: null },
+  { category: 'books', name: "الذكر العقلاني: الذكورة الإيجابية",           shortName: "الذكر العقلاني",             price: 2250, available: true, paymentUrl: null },
+  { category: 'books', name: "6 مهارات لتحقيق مبيعات مختلفة مذهلة",        shortName: "6 مهارات مبيعات",            price: 1550, available: true, paymentUrl: null },
+  { category: 'books', name: "الأثر المذهل للعادات البسيطة",                shortName: "الأثر المذهل للعادات",       price: 1950, available: true, paymentUrl: null },
+  { category: 'books', name: "العادات السبع للمراهقين الأكثر فعالية",      shortName: "العادات السبع للمراهقين",     price: 1250, available: true, paymentUrl: null },
+  { category: 'books', name: "القائد في داخلي",                            shortName: "القائد في داخلي",             price: 1450, available: true, paymentUrl: null },
+  { category: 'books', name: "الأنوثة المظلمة",                            shortName: "الأنوثة المظلمة",             price: 950, available: true, paymentUrl: null },
   { category: 'books', name: "لماذا لا تذهب الخراف إلى الطبيب؟",           shortName: "لماذا لا تذهب الخراف؟",      price: 1100, available: true, paymentUrl: null },
-  { category: 'books', name: "من صفر إلى واحد",                            shortName: "من صفر إلى واحد",            price:  850, available: true, paymentUrl: null },
-  { category: 'books', name: "اللطف وآثاره الجانبية الخمسة",               shortName: "اللطف وآثاره الجانبية",      price:  950, available: true, paymentUrl: null },
-  { category: 'books', name: "طاقة الأنوثة",                               shortName: "طاقة الأنوثة",               price:  900, available: true, paymentUrl: null },
+  { category: 'books', name: "من صفر إلى واحد",                            shortName: "من صفر إلى واحد",            price: 1000, available: true, paymentUrl: null },
+  { category: 'books', name: "اللطف وآثاره الجانبية الخمسة",               shortName: "اللطف وآثاره الجانبية",      price: 1100, available: true, paymentUrl: null },
+  { category: 'books', name: "طاقة الأنوثة",                               shortName: "طاقة الأنوثة",               price: 1050, available: true, paymentUrl: null },
   { category: 'books', name: "ممتلئ بالفراغ",                              shortName: "ممتلئ بالفراغ",              price: 1400, available: true, paymentUrl: null },
-  { category: 'books', name: "أبي الذي أكره",                              shortName: "أبي الذي أكره",              price: 1100, available: true, paymentUrl: null },
-  { category: 'books', name: "بلورة الرأي العام",                          shortName: "بلورة الرأي العام",          price: 1100, available: true, paymentUrl: null },
+  { category: 'books', name: "أبي الذي أكره",                              shortName: "أبي الذي أكره",              price: 1250, available: true, paymentUrl: null },
+  { category: 'books', name: "بلورة الرأي العام",                          shortName: "بلورة الرأي العام",          price: 1250, available: true, paymentUrl: null },
   /* ── الكتب الجديدة (catalogId 43-56) ── */
-  { category: 'books', name: "بوابتك للتغيير",                             shortName: "بوابتك للتغيير",             price:  950, available: true, paymentUrl: null },
-  { category: 'books', name: "أغنى رجل في بابل",                          shortName: "أغنى رجل في بابل",           price:  950, available: true, paymentUrl: null },
-  { category: 'books', name: "أريد أن أنام",                               shortName: "أريد أن أنام",               price:  850, available: true, paymentUrl: null },
-  { category: 'books', name: "كيف لا تموت وحيدًا",                         shortName: "كيف لا تموت وحيدًا",         price: 1300, available: true, paymentUrl: null },
-  { category: 'books', name: "كن أقوى من مشاعرك",                         shortName: "كن أقوى من مشاعرك",          price: 1400, available: true, paymentUrl: null },
-  { category: 'books', name: "تصرفي كسيدة وفكري كرجل",                    shortName: "تصرفي كسيدة وفكري كرجل",    price:  950, available: true, paymentUrl: null },
-  { category: 'books', name: "كبر دماغك",                                 shortName: "كبر دماغك",                  price:  950, available: true, paymentUrl: null },
-  { category: 'books', name: "قوانين النجاح المستدام: كيف تستمر في النجاح",shortName: "قوانين النجاح المستدام",     price:  900, available: true, paymentUrl: null },
-  { category: 'books', name: "كيف نحصل على السعادة ونبتعد عن الكآبة",      shortName: "كيف نحصل على السعادة",       price:  850, available: true, paymentUrl: null },
-  { category: 'books', name: "هل ستأكل قطتي مقلتي؟",                      shortName: "هل ستأكل قطتي مقلتي؟",      price: 2400, available: true, paymentUrl: null },
-  { category: 'books', name: "الوحش الذي يسكنك يمكن أن يكون لطيفًا",      shortName: "الوحش الذي يسكنك",           price: 1400, available: true, paymentUrl: null },
-  { category: 'books', name: "احرق بعد الكتابة",                           shortName: "احرق بعد الكتابة",           price:  950, available: true, paymentUrl: null },
-  { category: 'books', name: "عين الأنا: الذي لا يُخفى عنه شيء",          shortName: "عين الأنا",                  price: 1300, available: true, paymentUrl: null },
-  { category: 'books', name: "وأشرقت الشمس من جديد",                                                                             shortName: "وأشرقت الشمس من جديد",                      price: 1300, available: true, paymentUrl: null },
+  { category: 'books', name: "بوابتك للتغيير",                             shortName: "بوابتك للتغيير",             price: 1100, available: true, paymentUrl: null },
+  { category: 'books', name: "أغنى رجل في بابل",                          shortName: "أغنى رجل في بابل",           price: 1100, available: true, paymentUrl: null },
+  { category: 'books', name: "أريد أن أنام",                               shortName: "أريد أن أنام",               price: 1000, available: true, paymentUrl: null },
+  { category: 'books', name: "كيف لا تموت وحيدًا",                         shortName: "كيف لا تموت وحيدًا",         price: 1450, available: true, paymentUrl: null },
+  { category: 'books', name: "كن أقوى من مشاعرك",                         shortName: "كن أقوى من مشاعرك",          price: 1550, available: true, paymentUrl: null },
+  { category: 'books', name: "تصرفي كسيدة وفكري كرجل",                    shortName: "تصرفي كسيدة وفكري كرجل",    price: 1100, available: true, paymentUrl: null },
+  { category: 'books', name: "كبر دماغك",                                 shortName: "كبر دماغك",                  price: 1100, available: true, paymentUrl: null },
+  { category: 'books', name: "قوانين النجاح المستدام: كيف تستمر في النجاح",shortName: "قوانين النجاح المستدام",     price: 1050, available: true, paymentUrl: null },
+  { category: 'books', name: "كيف نحصل على السعادة ونبتعد عن الكآبة",      shortName: "كيف نحصل على السعادة",       price: 1000, available: true, paymentUrl: null },
+  { category: 'books', name: "هل ستأكل قطتي مقلتي؟",                      shortName: "هل ستأكل قطتي مقلتي؟",      price: 2550, available: true, paymentUrl: null },
+  { category: 'books', name: "الوحش الذي يسكنك يمكن أن يكون لطيفًا",      shortName: "الوحش الذي يسكنك",           price: 1550, available: true, paymentUrl: null },
+  { category: 'books', name: "احرق بعد الكتابة",                           shortName: "احرق بعد الكتابة",           price: 1100, available: true, paymentUrl: null },
+  { category: 'books', name: "عين الأنا: الذي لا يُخفى عنه شيء",          shortName: "عين الأنا",                  price: 1450, available: true, paymentUrl: null },
+  { category: 'books', name: "وأشرقت الشمس من جديد",                                                                             shortName: "وأشرقت الشمس من جديد",                      price: 1450, available: true, paymentUrl: null },
   /* ── الكتب الجديدة (catalogId 57–82) ── */
-  { category: 'books', name: "كتاب المليونير",                                                                                    shortName: "كتاب المليونير",                             price: 1200, available: true, paymentUrl: null },
-  { category: 'books', name: "السنارة: كل شيء عن ريادة الأعمال الابتكارية",                                                      shortName: "السنارة",                                    price: 1300, available: true, paymentUrl: null },
-  { category: 'books', name: "تجاوز مستويات الوعي: الطريق إلى التنوير",                                                          shortName: "تجاوز مستويات الوعي",                        price: 1300, available: true, paymentUrl: null },
-  { category: 'books', name: "هذا الكتاب سيؤلمك: يوميات سرية لطبيب مبتدئ",                                                      shortName: "هذا الكتاب سيؤلمك",                          price:  950, available: true, paymentUrl: null },
-  { category: 'books', name: "الخطابات السرية للراهب الذي باع سيارته الفيراري",                                                  shortName: "الخطابات السرية للراهب",                     price:  950, available: true, paymentUrl: null },
-  { category: 'books', name: "الراهب الذي باع سيارته الفيراري",                                                                  shortName: "الراهب الذي باع سيارته الفيراري",            price:  950, available: true, paymentUrl: null },
-  { category: 'books', name: "القوانين اليومية: 366 فكرة تأملية في القوة والإغواء والإتقان والاستراتيجية والطبيعة البشرية",      shortName: "القوانين اليومية",                            price: 1900, available: true, paymentUrl: null },
-  { category: 'books', name: "فن الإغواء",                                                                                       shortName: "فن الإغواء",                                 price: 3200, available: true, paymentUrl: null },
-  { category: 'books', name: "فن التعامل مع الناس",                                                                              shortName: "فن التعامل مع الناس",                        price:  650, available: true, paymentUrl: null },
-  { category: 'books', name: "فن الإدارة والقيادة",                                                                              shortName: "فن الإدارة والقيادة",                        price:  700, available: true, paymentUrl: null },
-  { category: 'books', name: "دع القلق وابدأ الحياة",                                                                            shortName: "دع القلق وابدأ الحياة",                      price:  650, available: true, paymentUrl: null },
-  { category: 'books', name: "خطة تسويق في صفحة واحدة",                                                                         shortName: "خطة تسويق في صفحة واحدة",                   price: 1200, available: true, paymentUrl: null },
+  { category: 'books', name: "كتاب المليونير",                                                                                    shortName: "كتاب المليونير",                             price: 1350, available: true, paymentUrl: null },
+  { category: 'books', name: "السنارة: كل شيء عن ريادة الأعمال الابتكارية",                                                      shortName: "السنارة",                                    price: 1450, available: true, paymentUrl: null },
+  { category: 'books', name: "تجاوز مستويات الوعي: الطريق إلى التنوير",                                                          shortName: "تجاوز مستويات الوعي",                        price: 1450, available: true, paymentUrl: null },
+  { category: 'books', name: "هذا الكتاب سيؤلمك: يوميات سرية لطبيب مبتدئ",                                                      shortName: "هذا الكتاب سيؤلمك",                          price: 1100, available: true, paymentUrl: null },
+  { category: 'books', name: "الخطابات السرية للراهب الذي باع سيارته الفيراري",                                                  shortName: "الخطابات السرية للراهب",                     price: 1100, available: true, paymentUrl: null },
+  { category: 'books', name: "الراهب الذي باع سيارته الفيراري",                                                                  shortName: "الراهب الذي باع سيارته الفيراري",            price: 1100, available: true, paymentUrl: null },
+  { category: 'books', name: "القوانين اليومية: 366 فكرة تأملية في القوة والإغواء والإتقان والاستراتيجية والطبيعة البشرية",      shortName: "القوانين اليومية",                            price: 2050, available: true, paymentUrl: null },
+  { category: 'books', name: "فن الإغواء",                                                                                       shortName: "فن الإغواء",                                 price: 3350, available: true, paymentUrl: null },
+  { category: 'books', name: "فن التعامل مع الناس",                                                                              shortName: "فن التعامل مع الناس",                        price: 800, available: true, paymentUrl: null },
+  { category: 'books', name: "فن الإدارة والقيادة",                                                                              shortName: "فن الإدارة والقيادة",                        price: 850, available: true, paymentUrl: null },
+  { category: 'books', name: "دع القلق وابدأ الحياة",                                                                            shortName: "دع القلق وابدأ الحياة",                      price: 800, available: true, paymentUrl: null },
+  { category: 'books', name: "خطة تسويق في صفحة واحدة",                                                                         shortName: "خطة تسويق في صفحة واحدة",                   price: 1350, available: true, paymentUrl: null },
   { category: 'books', name: "فوضى التسويق",                                                                                     shortName: "فوضى التسويق",                               price: 1750, available: true, paymentUrl: null },
-  { category: 'books', name: "معجزة الصباح",                                                                                     shortName: "معجزة الصباح",                               price: 1100, available: true, paymentUrl: null },
-  { category: 'books', name: "معسكر التدريب",                                                                                    shortName: "معسكر التدريب",                              price:  950, available: true, paymentUrl: null },
+  { category: 'books', name: "معجزة الصباح",                                                                                     shortName: "معجزة الصباح",                               price: 1250, available: true, paymentUrl: null },
+  { category: 'books', name: "معسكر التدريب",                                                                                    shortName: "معسكر التدريب",                              price: 1100, available: true, paymentUrl: null },
   { category: 'books', name: "متلازمة تيك توك: كيف يغير تطبيق واحد العالم من حولنا؟",                                           shortName: "متلازمة تيك توك",                            price: 1400, available: true, paymentUrl: null },
-  { category: 'books', name: "قوة الحب المذهلة",                                                                                 shortName: "قوة الحب المذهلة",                           price: 1700, available: true, paymentUrl: null },
-  { category: 'books', name: "مميز بالأصفر",                                                                                     shortName: "مميز بالأصفر",                               price:  950, available: true, paymentUrl: null },
+  { category: 'books', name: "قوة الحب المذهلة",                                                                                 shortName: "قوة الحب المذهلة",                           price: 1850, available: true, paymentUrl: null },
+  { category: 'books', name: "مميز بالأصفر",                                                                                     shortName: "مميز بالأصفر",                               price: 1100, available: true, paymentUrl: null },
   { category: 'books', name: "ملول وعبقري: إعادة اكتشاف فن الشرود المفقود",                                                     shortName: "ملول وعبقري",                                price:  950, available: true, paymentUrl: null },
-  { category: 'books', name: "الحياة تخطيط: انتقاء الخيارات الحكيمة وسط عالم مضطرب",                                           shortName: "الحياة تخطيط",                               price: 1200, available: true, paymentUrl: null },
-  { category: 'books', name: "الرجال من المريخ والنساء من الزهرة",                                                               shortName: "الرجال من المريخ والنساء من الزهرة",         price: 1100, available: true, paymentUrl: null },
-  { category: 'books', name: "كل لتعيش: برنامج التغذية الرائع الغني بالعناصر الغذائية لإنقاص الوزن بسرعة وثبات",               shortName: "كل لتعيش",                                   price: 2500, available: true, paymentUrl: null },
-  { category: 'books', name: "الجانب الإيجابي من اللاعقلانية",                                                                  shortName: "الجانب الإيجابي من اللاعقلانية",             price: 2900, available: true, paymentUrl: null },
-  { category: 'books', name: "الإنسان ذلك المجهول",                                                                              shortName: "الإنسان ذلك المجهول",                        price: 2000, available: true, paymentUrl: null },
-  { category: 'books', name: "وتظن أنك نجوت",                                                                                   shortName: "وتظن أنك نجوت",                              price: 1400, available: true, paymentUrl: null },
-  { category: 'books', name: "كوتلر يتحدث عن التسويق: كيف تنشئ الأسواق وتغزوها وتسيطر عليها",                                  shortName: "كوتلر يتحدث عن التسويق",                     price:  990, available: true, paymentUrl: null },
+  { category: 'books', name: "الحياة تخطيط: انتقاء الخيارات الحكيمة وسط عالم مضطرب",                                           shortName: "الحياة تخطيط",                               price: 1350, available: true, paymentUrl: null },
+  { category: 'books', name: "الرجال من المريخ والنساء من الزهرة",                                                               shortName: "الرجال من المريخ والنساء من الزهرة",         price: 1250, available: true, paymentUrl: null },
+  { category: 'books', name: "كل لتعيش: برنامج التغذية الرائع الغني بالعناصر الغذائية لإنقاص الوزن بسرعة وثبات",               shortName: "كل لتعيش",                                   price: 2650, available: true, paymentUrl: null },
+  { category: 'books', name: "الجانب الإيجابي من اللاعقلانية",                                                                  shortName: "الجانب الإيجابي من اللاعقلانية",             price: 3050, available: true, paymentUrl: null },
+  { category: 'books', name: "الإنسان ذلك المجهول",                                                                              shortName: "الإنسان ذلك المجهول",                        price: 2150, available: true, paymentUrl: null },
+  { category: 'books', name: "وتظن أنك نجوت",                                                                                   shortName: "وتظن أنك نجوت",                              price: 1550, available: true, paymentUrl: null },
+  { category: 'books', name: "كوتلر يتحدث عن التسويق: كيف تنشئ الأسواق وتغزوها وتسيطر عليها",                                  shortName: "كوتلر يتحدث عن التسويق",                     price: 1140, available: true, paymentUrl: null },
   /* ── إلكترونيات (catalogId 83–86) ── */
-  { name: "حامل اللابتوب القابل للتعديل",                              shortName: "حامل اللابتوب",     price: 1500, available: true, paymentUrl: null },
+  { name: "حامل اللابتوب القابل للتعديل",                              shortName: "حامل اللابتوب",     price: 900, available: true, paymentUrl: null },
   { name: "ساعة ذكية Modio ST11 مع 3 أزواج أساور",                   shortName: "ساعة Modio ST11",    price: 9800, available: true, paymentUrl: null },
   { name: "Anker SoundCore R50i VG – Bluetooth Earbuds (Black)",      shortName: "Anker R50i VG – Black", price: 4900, available: true, paymentUrl: null },
   { name: "Anker SoundCore R50i VG – Bluetooth Earbuds (Blue)",       shortName: "Anker R50i VG – Blue",  price: 4900, hidden: true,  available: true, paymentUrl: null },
-  { name: "Airpods 4 Type-C Vrac (Garantie)",                         shortName: "Airpods 4 Type-C Vrac", price: 2900, available: true, paymentUrl: null },
-  { name: "Hoco J132A 20000mAh Power Bank USB-A 15W + USB-C PD20W with Built-in Type-C 22.5W Cable and iP 12W Cable", shortName: "Hoco J132A Power Bank", price: 3950, available: true, paymentUrl: null },
+  { name: "Airpods 4 Type-C Vrac (Garantie)",                         shortName: "Airpods 4 Type-C Vrac", price: 1900, available: true, paymentUrl: null },
+  { name: "Hoco J132A 20000mAh Power Bank USB-A 15W + USB-C PD20W with Built-in Type-C 22.5W Cable and iP 12W Cable", shortName: "Hoco J132A Power Bank", price: 4500, available: true, paymentUrl: null },
 ];
 
 /* حالة التوفر تُقرأ حصراً من admin_products_catalog.stock_status —
@@ -2696,8 +2755,27 @@ function recalcAll() {
     grandTotalLine.style.display = 'none';
   }
 
+  /* شريط التأكيد الثابت + أسعار بطاقتي التوصيل */
+  const barTotal = document.getElementById('barTotal');
+  if (barTotal) {
+    barTotal.innerHTML = formatDZD(hasWilaya ? grandTotal : subtotal);
+    document.getElementById('barTotalLabel').textContent = hasWilaya ? 'الإجمالي' : 'المنتجات (+ التوصيل)';
+  }
+  updateDeliveryPrices();
+
   updateSummary();
   updateGoldenPayLink();
+}
+
+/* أسعار التوصيل (منزل / مكتب) على بطاقتي الاختيار حسب الولاية */
+function updateDeliveryPrices() {
+  const code = (window.WILAYA_CODE || {})[document.getElementById('wilayaHidden')?.value?.trim()];
+  const p = code && window.SHIPPING_PRICES ? window.SHIPPING_PRICES[code] : null;
+  const home = document.getElementById('dmPriceHome'), off = document.getElementById('dmPriceOffice');
+  if (!home || !off) return;
+  home.textContent = p ? p.h.toLocaleString('en-US') + ' دج' : 'اختر الولاية';
+  off.textContent  = !p ? 'اختر الولاية' : (p.o === null ? 'غير متوفر' : p.o.toLocaleString('en-US') + ' دج');
+  document.getElementById('dm_office')?.classList.toggle('dm-off', !!p && p.o === null);
 }
 /* ── ملخص الطلب ──────────────────────────────────────────────── */
 function getPaymentLabel(v) {
@@ -3180,7 +3258,7 @@ class CustomSelect {
       this._positionPanelDesktop();
       this._desktopReposHandler = (e) => {
         /* تجاهل التمرير الداخلي داخل لوحة الاختيار — فقط أغلق عند تمرير الصفحة */
-        if (e && e.target && this.panel.contains(e.target)) return;
+        if (e && e.target instanceof Node && this.panel.contains(e.target)) return;
         this._closePanel();
       };
       window.addEventListener('scroll', this._desktopReposHandler, { passive: true, capture: true });
@@ -3321,7 +3399,7 @@ window.initLocationSelects = function () {
   });
   window._communeSel = communeSel;
 
-  new CustomSelect({
+  const wilayaSel = new CustomSelect({
     inputId:    'wilayaInput',
     dropdownId: 'wilayaDropdown',
     hiddenId:   'wilayaHidden',
@@ -3335,8 +3413,26 @@ window.initLocationSelects = function () {
       syncCommuneForDelivery();   /* نقطة توصيل ← تبقى البلدية معطّلة */
       recalcAll();
     },
-  }).setItems(enrichedWilaya);
+  });
+  wilayaSel.setItems(enrichedWilaya);
   syncCommuneForDelivery();
+
+  /* ── ملء بيانات المشتري المحفوظة (من نافذة js/buyer-popup.js) ── */
+  try {
+    const b = JSON.parse(localStorage.getItem('derradj_buyer') || 'null');
+    if (b) {
+      const setV = (id, v) => { const el = document.getElementById(id); if (el && v && !el.value) el.value = v; };
+      setV('full_name', b.name);
+      setV('phoneInput', b.phone);
+      if (b.delivery === 'office') { const o = document.getElementById('dt_office'); if (o) o.click(); }
+      const wItem = enrichedWilaya.find(w => w.value === b.wilaya);
+      if (wItem) {
+        wilayaSel._select(wItem);
+        const cItem = (communesMap[b.wilaya] || []).indexOf(b.commune) > -1;
+        if (cItem && communeSel.trigger && !communeSel.trigger.disabled) communeSel._select({ label: b.commune, value: b.commune });
+      }
+    }
+  } catch (e) {}
 };
 </script>
 

@@ -133,7 +133,7 @@
     if (b.translator) features.push(`<div class="product-feature"><span class="feature-check">✓</span><span><strong>المترجم:</strong> ${esc(b.translator)}</span></div>`);
     if (b.year) features.push(`<div class="product-feature"><span class="feature-check">✓</span><span><strong>سنة النشر:</strong> ${esc(b.year)}</span></div>`);
     if (b.category) features.push(`<div class="product-feature"><span class="feature-check">✓</span><span><strong>التصنيف:</strong> ${esc(b.category)}</span></div>`);
-    features.push(`<div class="product-feature"><span class="feature-check">✓</span><span>توصيل لجميع ولايات الجزائر الـ 58</span></div>`);
+    features.push(`<div class="product-feature"><span class="feature-check">✓</span><span>توصيل لجميع ولايات الجزائر الـ 54</span></div>`);
 
     const orderInfo = `يمكنك طلب كتاب ${esc(b.title)}${b.author ? ' لـ' + esc(b.author) : ''} بسعر ${priceFmt} دج من Derradj Shop مع التوصيل إلى جميع ولايات الجزائر.`;
 

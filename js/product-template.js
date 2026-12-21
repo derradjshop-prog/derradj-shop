@@ -18,8 +18,8 @@
   /* ── Single source of truth for the shipping-duration message.
      book-template.js reuses these via the ProductTemplate API
      instead of hardcoding its own copy — update only here. ── */
-  const SHIPPING_NOTICE_AR = 'التوصيل خلال 24 ساعة إلى 48 ساعة كحد أقصى لجميع ولايات الجزائر الـ58.';
-  const SHIPPING_NOTICE_AR_SHORT = 'من 24 إلى 48 ساعة كحد أقصى لجميع ولايات الجزائر الـ58';
+  const SHIPPING_NOTICE_AR = 'التوصيل خلال 24 ساعة إلى 48 ساعة كحد أقصى لجميع ولايات الجزائر الـ54.';
+  const SHIPPING_NOTICE_AR_SHORT = 'من 24 إلى 48 ساعة كحد أقصى لجميع ولايات الجزائر الـ54';
   const SHIPPING_NOTICE_EN = 'Delivery within 24–48 hours (maximum) across all 58 Algerian wilayas.';
 
   function esc(v) {
@@ -348,7 +348,7 @@
             </div>` : ''}
             <div class="product-feature">
               <span class="feature-check">✓</span>
-              <span>توصيل لجميع ولايات الجزائر الـ 58</span>
+              <span>توصيل لجميع ولايات الجزائر الـ 54</span>
             </div>
             <div class="product-feature">
               <span class="feature-check">✓</span>

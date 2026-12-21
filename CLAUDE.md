@@ -80,3 +80,7 @@ unrelated pre-existing redesign work is not possible at the hunk level
 ONLY the minimal correct addition (the fix itself), and leave all other
 redesign changes in that file unstaged. Do not ask me each time — proceed
 with this default automatically, then show me a summary of what was staged.
+
+## Design approval preference
+Before modifying ANY UI/design, first give the user a design-options preview page (several variants, standalone HTML kept outside the deployed site) and wait for their choice. Only then edit site files.
+Always open the design-options preview page in the user's browser (e.g. PowerShell Start-Process) and end the reply with its clickable file:/// link.

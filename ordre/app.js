@@ -79,7 +79,8 @@
   };
 
   /* دمج communes.js مع البيانات الأساسية */
-  const communesByWilaya = Object.assign({}, _baseCommunes, window.EXTRA_COMMUNES || {});
+  /* المصدر الوحيد: communes.js المولَّد من ملف ZR Express (لا بيانات أخرى) */
+  const communesByWilaya = Object.assign({}, window.EXTRA_COMMUNES || {});
 
   /* ── مساعدات ──────────────────────────────────────────── */
   function parseLabel(k) {
