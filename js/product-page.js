@@ -74,6 +74,28 @@
     setMeta('twImgAlt', meta.twitterImageAlt);
   }
 
+  /* إزالة الهيكل الرمادي (pd-live-pending) — يُستدعى عند وصول البيانات الحية أو فشلها */
+  function clearPending() {
+    const c = document.getElementById('pdContent');
+    if (c) c.classList.remove('pd-live-pending');
+  }
+  /* شبكة أمان: إن لم تصل البيانات خلال 6 ثوانٍ نُظهر المحتوى المخبوز بدل البقاء على الهيكل */
+  setTimeout(clearPending, 6000);
+
+  /* كاش قصير (60ث) للمنتج في الجلسة: التنقل بين الصفحات فوري، والمصدر يبقى Supabase */
+  const LIVE_TTL = 60 * 1000;
+  function liveCacheGet(slug) {
+    try {
+      const raw = sessionStorage.getItem('derradj_pd_' + slug);
+      if (!raw) return null;
+      const o = JSON.parse(raw);
+      return o && Date.now() - o.t <= LIVE_TTL ? o.d : null;
+    } catch (_) { return null; }
+  }
+  function liveCacheSet(slug, d) {
+    try { sessionStorage.setItem('derradj_pd_' + slug, JSON.stringify({ t: Date.now(), d })); } catch (_) {}
+  }
+
   async function loadProduct() {
     const params = new URLSearchParams(window.location.search);
     const presetSlug = window.PRODUCT_SLUG || null;
@@ -85,6 +107,8 @@
     }
 
     try {
+      const cached = liveCacheGet(slug);
+      if (cached) { renderProduct(cached); return; }
       const field = !presetSlug && params.get('id') && !params.get('slug') ? 'id' : 'slug';
       /* Explicit column list — this fetch fires on every single visit to
          every product/book page (the static HTML is already pre-rendered;
@@ -105,8 +129,10 @@
         return;
       }
 
+      liveCacheSet(slug, product);
       renderProduct(product);
     } catch (err) {
+      clearPending();
       /* Pre-rendered static pages already show real content —
          only show the spinner/error fallback when nothing is on the page yet. */
       if (!presetSlug) showError('خطأ في التحميل', 'تعذّر تحميل المنتج. يرجى المحاولة مرة أخرى.');
@@ -121,6 +147,7 @@
       : buildProductView(p);
 
     applyMeta(view.meta);
+    clearPending();
     document.getElementById('pdContent').innerHTML = view.bodyHtml;
 
     loadRelatedProducts(view.slug, view.catalogId);

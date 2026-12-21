@@ -455,7 +455,7 @@ function renderPage(view, dims) {
 <!-- ════ MAIN — pre-rendered, real content for crawlers & no-JS ════ -->
 <main class="product-page">
   <div class="container">
-    <div id="pdContent">${view.bodyHtml}</div>
+    <div id="pdContent" class="pd-live-pending">${view.bodyHtml}</div>
   </div>
 </main>
 
@@ -604,7 +604,7 @@ function renderBookPage(view, dims) {
 <!-- ════ MAIN — pre-rendered, real content for crawlers & no-JS ════ -->
 <main class="product-page">
   <div class="container">
-    <div id="pdContent">${view.bodyHtml}</div>
+    <div id="pdContent" class="pd-live-pending">${view.bodyHtml}</div>
   </div>
 </main>
 

@@ -4202,3 +4202,14 @@ img { max-width: 100%; height: auto; }
   .bp-total strong { font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) { .product-img-area.bundle-covers img.bundle-cover { transition: none; } }
+
+/* ── صفحات المنتج/الكتاب الثابتة: لا نعرض حالة التوفر/السعر/الأزرار المخبوزة وقت البناء
+   (قد تكون قديمة) — هيكل رمادي نابض بنفس الأبعاد حتى تصل البيانات الحية من Supabase،
+   فلا يحدث وميض "غير متوفر ثم متوفر". تُزال الفئة من js/product-page.js. ── */
+#pdContent.pd-live-pending .pd-stock { font-size:0 !important; min-width:190px; min-height:30px; background:#e5e7eb !important; color:transparent !important; animation:pdPending 1.1s ease-in-out infinite; }
+#pdContent.pd-live-pending .product-price-box { position:relative; min-height:48px; }
+#pdContent.pd-live-pending .product-price-box * { visibility:hidden; }
+#pdContent.pd-live-pending .product-price-box::before { content:''; position:absolute; inset:6px auto 6px 0; width:140px; border-radius:10px; background:#e5e7eb; animation:pdPending 1.1s ease-in-out infinite; }
+#pdContent.pd-live-pending .btn-add-cart-sb,
+#pdContent.pd-live-pending .btn-buy-now-sb { color:transparent !important; background:#e5e7eb !important; border-color:transparent !important; pointer-events:none; animation:pdPending 1.1s ease-in-out infinite; }
+@keyframes pdPending { 0%,100% { opacity:1 } 50% { opacity:.55 } }
